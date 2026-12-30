@@ -1,7 +1,7 @@
 /* Scene 4. A row of screens on a glossy floor, moved sideways by the scroll. */
 
 import { clamp, follow, onScreen, pageTop, scrub } from './util.js';
-import { goTo } from './scroll.js';
+import { anchors, goTo } from './scroll.js';
 
 export function init(root, { reduced, small, short }) {
   if (reduced) return () => {};
@@ -53,10 +53,11 @@ export function init(root, { reduced, small, short }) {
   let current = -1;
   let visible = false;
   let paused = false;
+  let settled = !pinned; // a loop waits until the row has come to rest, which keeps the movement smooth
   const playVideos = () => parts.forEach(({ video }, i) => {
     if (!video) return;
     if (visible && Math.abs(i - current) === 1) video.preload = 'auto';
-    if (visible && !paused && i === current) video.play().catch(() => {});
+    if (visible && settled && !paused && i === current) video.play().catch(() => {});
     else video.pause();
   });
   const setCurrent = (i) => {
@@ -78,13 +79,17 @@ export function init(root, { reduced, small, short }) {
   if (pinned) {
     let rise = 0;
     let at = 0;
+    let resting = 0;
+    // Measured on refresh only: reading it while drawing forces a layout every frame.
+    let w = 0;
+    const measure = () => { w = parts[0].screen.offsetWidth; };
+    measure();
     const draw = () => {
-      const w = parts[0].screen.offsetWidth;
       parts.forEach(({ screen, light, dim }, i) => {
         const d = i - at;
         const near = clamp(Math.abs(d));
         const lift = i === 0 ? rise * innerHeight * 0.55 : 0;
-        screen.style.visibility = Math.abs(d) < 2.2 ? '' : 'hidden';
+        screen.style.visibility = Math.abs(d) < 1.7 ? '' : 'hidden';
         screen.style.transform = `translate(${d * w * 0.92}px, ${lift}px) perspective(1400px) rotateY(${clamp(-d, -1, 1) * 32}deg) scale(${1 - near * 0.14})`;
         screen.style.zIndex = near < 0.5 ? 1 : 0;
         dim.style.opacity = near * 0.5;
@@ -95,15 +100,31 @@ export function init(root, { reduced, small, short }) {
       at = p * last;
       setCurrent(Math.round(at));
       draw();
+      if (settled && Math.abs(at - current) > 0.02) {
+        settled = false;
+        playVideos();
+      }
+      clearTimeout(resting);
+      if (!settled) {
+        resting = setTimeout(() => {
+          settled = Math.abs(at - current) <= 0.02;
+          playVideos();
+        }, 180);
+      }
     }, { snap: { snapTo: 1 / last, directional: false, duration: 0.35, delay: 0.08, ease: 'power2.inOut' } });
     // The first screen comes up out of the floor as the scene arrives.
     const arrive = follow(root, (p) => { rise = (1 - p) ** 2; draw(); });
-    undo.push(row3d.kill, () => arrive.kill());
+    window.ScrollTrigger.addEventListener('refreshInit', measure);
+    undo.push(() => clearTimeout(resting), row3d.kill, () => arrive.kill(), () => window.ScrollTrigger.removeEventListener('refreshInit', measure));
+
+    const spot = (i) => pageTop(track) + (i / last) * (track.offsetHeight - innerHeight);
+    shows.forEach((show, i) => anchors.set(show.id, () => spot(i)));
+    undo.push(() => shows.forEach((show) => anchors.delete(show.id)));
 
     // Tabbing to a project's link brings that project to the front.
     row.addEventListener('focusin', (e) => {
       const i = shows.indexOf(e.target.closest('.show'));
-      if (i >= 0 && i !== current) goTo(pageTop(track) + (i / last) * (track.offsetHeight - innerHeight));
+      if (i >= 0 && i !== current) goTo(spot(i));
     }, { signal });
   } else {
     const seen = new IntersectionObserver((entries) => entries.forEach((e) => {

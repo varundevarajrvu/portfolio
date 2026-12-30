@@ -24,6 +24,8 @@ All content is in `index.html`, in reading order. Every section is styled to wor
 | Journey | `scripts/journey.js` | The dial |
 | Measured | `scripts/measured.js` | Rolling numbers and the register |
 
+The old terminal is still here: press the backtick key. `scripts/terminal.js` loads on the first press.
+
 `scripts/main.js` starts and stops the scenes with `gsap.matchMedia()`, and runs the phone menu, the copy button and the clock. `scripts/scroll.js` owns smooth scrolling and in-page links. `scripts/util.js` holds the shared helpers.
 
 Colours, type and spacing are in `styles/tokens.css`. The recreated app windows are in `styles/windows.css`.
@@ -31,7 +33,7 @@ Colours, type and spacing are in `styles/tokens.css`. The recreated app windows 
 ## Change something
 
 - **A number in Measured**: change it in `index.html` and check that the linked file still says the same thing.
-- **A project in the theatre**: add an `<article class="show">`. An optional `data-loop="name"` plays `assets/loops/name.webm` or `.mp4`. Keep loops short, silent and under about 350 KB.
+- **A project in the theatre**: copy an `<li class="show">` and give it its own `id`. The terminal's `ls` picks it up. An optional `data-loop="name"` plays `assets/loops/name.webm` or `.mp4`. Keep loops short, silent and under about 350 KB.
 - **A skill**: add an `<li>` to its group. The disc is made from it.
 - **The hero photo**: replace `assets/me/hero-placeholder.svg`, in the hero, in About and in the preload link. Then make `assets/og.png` again (1200x630).
 

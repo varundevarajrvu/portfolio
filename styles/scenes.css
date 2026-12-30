@@ -496,3 +496,23 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .register__source a, .core__links a:not(.pill) { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
   .work__more a { padding-block: 16px; }
 }
+
+/* ---------- The hidden terminal ---------- */
+.term {
+  width: min(44rem, calc(100vw - 2rem)); height: min(26rem, calc(100svh - 2rem)); margin: auto auto 1.5rem; padding: 0; overflow: hidden;
+  border: 1px solid var(--line-dark); border-radius: var(--r-window); background: var(--graphite); color: var(--text); font: 400 .875rem/1.7 var(--mono);
+}
+.term[open] { display: grid; grid-template-rows: auto 1fr; }
+.term::backdrop { background: var(--ink-70); }
+.term__bar { display: flex; align-items: center; justify-content: space-between; padding-left: 1.25rem; border-bottom: 1px solid var(--line-dark); color: var(--mute); }
+.term__bar button { min-height: 44px; padding-inline: 1.25rem; }
+.term__bar button:hover { color: var(--text); }
+.term__body { padding: 1rem 1.25rem; overflow-y: auto; overscroll-behavior: contain; }
+.term__body p { max-width: none; overflow-wrap: anywhere; }
+.term__body b { display: inline-block; min-width: 10rem; font-weight: 400; color: var(--yellow); }
+.term__body span { color: var(--mute); }
+.term__body a { margin-right: 1ch; }
+.term__ask { display: flex; gap: 1ch; }
+.term__ask input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; caret-color: var(--yellow); }
+.term__ask input:focus-visible { outline: 0; border-radius: 0; box-shadow: 0 1px 0 var(--yellow); }
+.term__body a { white-space: nowrap; }

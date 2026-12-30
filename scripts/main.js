@@ -42,6 +42,16 @@ tick();
 clock.hidden = false;
 setInterval(tick, 5000);
 
+/* ---------- The old terminal ----------
+   The backtick key opens it. Its code loads on the first press. */
+addEventListener('keydown', (e) => {
+  if (e.key !== '`' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.target.closest?.('input, textarea') || document.querySelector('dialog[open]')) return;
+  if (sessionStorage.getItem('terminal') === 'off') return;
+  e.preventDefault();
+  import('./terminal.js').then(({ open }) => open());
+});
+
 /* ---------- Scenes ----------
    Each scene exports init(root, { reduced, fine, small }) and returns destroy().
    matchMedia re-runs this whenever a condition changes, so scenes always
