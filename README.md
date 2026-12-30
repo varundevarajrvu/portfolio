@@ -37,6 +37,8 @@ Colours, type and spacing are in `styles/tokens.css`. The recreated app windows 
 - **A skill**: add an `<li>` to its group. The disc is made from it.
 - **The portrait**: `assets/me/hero-*` and `about-*` are cut-outs with a transparent background, each in two widths as AVIF and WebP. Replace all of them together, keep the names, and update `width` and `height` in `index.html` if the shape changes. Then make `assets/og.png` again (1200x630).
 
+The resume linked in Contact is `assets/Varun-Devaraj-Resume.pdf`. Replace it under the same name, and never with a version that has a phone number: this repo is public.
+
 Raw photos never go in this repo. `assets/me/*-raw.*` is ignored, because phone photos can carry a location. Strip the metadata from anything you export.
 
 ## Motion and access

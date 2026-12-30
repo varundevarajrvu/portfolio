@@ -59,6 +59,9 @@ const commands = {
     print(make('b', 'email'), link(email, `mailto:${email}`));
     print(make('b', 'github'), link('github.com/varundevarajrvu', github));
     print(make('b', 'linkedin'), link('linkedin.com/in/varundevarajrvu', 'https://www.linkedin.com/in/varundevarajrvu'));
+    const resume = link('Varun-Devaraj-Resume.pdf', 'assets/Varun-Devaraj-Resume.pdf');
+    resume.target = '_blank';
+    print(make('b', 'resume'), resume);
   },
   github() {
     print(dim('opening github.com/varundevarajrvu'));
