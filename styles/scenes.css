@@ -112,6 +112,15 @@
   .hero__statement { align-self: start; max-width: 24rem; padding: 1.25rem var(--gutter) 1.75rem; text-align: left; }
 }
 
+/* The hero holds still while the next panel slides over it. The spacer is the
+   distance it holds for; main is pulled up by the same amount to cover it. */
+main { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero { position: sticky; top: var(--hero-stick, 0px); }
+  .js .hero-wrap::after { content: ""; display: block; height: 100svh; }
+  .js main { margin-top: -100svh; }
+}
+
 /* ---------- 2. Chip ---------- */
 .chip .headline { font-weight: 500; }
 .chip__sentence { margin-top: 1.75rem; }

@@ -1,3 +1,4 @@
+import * as scroll from './scroll.js';
 import * as hero from './hero.js';
 
 const gsap = window.gsap;
@@ -15,8 +16,12 @@ matchMedia('(min-width: 820px)').addEventListener('change', (e) => e.matches && 
    Each scene exports init(root, { reduced, fine, small }) and returns destroy().
    matchMedia re-runs this whenever a condition changes, so scenes always
    rebuild from a clean state. The page is complete without any of it. */
-const scenes = [[hero, '#top']];
+const scenes = [
+  [scroll, 'html'],
+  [hero, '.hero'],
+];
 
+if (gsap) gsap.registerPlugin(window.ScrollTrigger);
 gsap?.matchMedia().add(
   {
     reduced: '(prefers-reduced-motion: reduce)',

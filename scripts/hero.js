@@ -24,8 +24,13 @@ export function init(root, { reduced, fine }) {
       track.append(copy);
     }
   };
-  fill();
-  addEventListener('resize', fill, { signal });
+  const measure = () => {
+    fill();
+    // On a small screen the hero can be taller than the window: let its end come into view before it holds.
+    root.style.setProperty('--hero-stick', `${Math.min(0, innerHeight - root.offsetHeight)}px`);
+  };
+  measure();
+  addEventListener('resize', measure, { signal });
 
   let stopped = false;
   let visible = true;
@@ -67,6 +72,7 @@ export function init(root, { reduced, fine }) {
     seen.disconnect();
     clones.forEach((copy) => copy.remove());
     strip.classList.remove('is-looping', 'is-paused');
+    root.style.removeProperty('--hero-stick');
     toggle.hidden = true;
     toggle.textContent = 'Pause';
     toggle.setAttribute('aria-label', 'Pause the moving background');
