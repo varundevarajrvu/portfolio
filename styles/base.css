@@ -26,6 +26,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 }
 .on-bright :focus-visible, .on-light :focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 6px var(--ink); }
 
+.nowrap { white-space: nowrap; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;

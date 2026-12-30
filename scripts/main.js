@@ -4,6 +4,8 @@ import * as chip from './chip.js';
 import * as theatre from './theatre.js';
 import * as projects from './projects.js';
 import * as stack from './stack.js';
+import * as journey from './journey.js';
+import * as measured from './measured.js';
 
 const gsap = window.gsap;
 
@@ -27,6 +29,8 @@ const scenes = [
   [theatre, '#work'],
   [projects, '#projects'],
   [stack, '#stack'],
+  [journey, '#journey'],
+  [measured, '#measured'],
 ];
 
 if (gsap) gsap.registerPlugin(window.ScrollTrigger);

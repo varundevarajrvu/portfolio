@@ -347,8 +347,8 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 /* ---------- Curved sheets (stack, journey, measured) ---------- */
 .has-dome { position: relative; }
 .has-dome::before {
-  content: ""; position: absolute; z-index: 0; left: -20vw; top: -24vw; width: 140vw; height: 48vw;
-  border-radius: 50%; background: var(--sheet); transform: scaleY(var(--dome, 0)); pointer-events: none;
+  content: ""; position: absolute; z-index: 0; left: -20vw; bottom: calc(100% - 1px); width: 140vw; height: max(18vw, 100px);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--sheet); transform-origin: 50% 100%; transform: scaleY(var(--dome, 0)); pointer-events: none;
 }
 .stack { --sheet: var(--wafer); }
 .journey { --sheet: var(--yellow); }
@@ -385,9 +385,45 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 @media (max-width: 819px) { .stack__key { position: static; margin-top: 1.25rem; } }
 
 /* ---------- 7. Journey ---------- */
+.journey__stage, .measured__stage { position: relative; }
+.journey .label, .measured .label { margin-bottom: 1.75rem; }
 .stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 3rem 2.5rem; margin-top: 4rem; }
 .stops li { padding-top: 1.25rem; border-top: 2px solid var(--ink); }
 .stop__title { margin: .5rem 0; font: 400 clamp(1.75rem, 2.4vw, 2.25rem)/1.1 var(--serif); letter-spacing: -.01em; }
+
+.dial { position: relative; aspect-ratio: 1; container-type: inline-size; }
+.dial svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); }
+.dial__track { stroke-width: 1; opacity: .35; }
+.dial__fill { stroke-width: 13; }
+.dial__ticks { stroke-width: 1; }
+.dial__hand { stroke-width: 1.5; }
+.dial__dot { fill: var(--ink); stroke: none; }
+.dial text { fill: var(--ink); stroke: none; font: 400 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; text-anchor: middle; dominant-baseline: central; }
+.dial__now { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+.dial__now strong { font: 400 24cqw/1 var(--serif); letter-spacing: -.03em; }
+.dial__now span { margin-top: .5rem; }
+
+.journey.is-live { height: 300svh; padding: 0; }
+.is-live .journey__stage {
+  position: sticky; top: 0; height: 100svh; padding: 0 var(--gutter);
+  display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: 6vw;
+}
+.is-live .dial { grid-area: 1 / 1 / -1; place-self: center; width: min(58svh, 40vw); }
+.journey.is-live .label { grid-area: 2 / 2; }
+.is-live .journey__stage .headline { grid-area: 3 / 2; }
+.is-live .stops { grid-area: 4 / 2; margin-top: min(3.5rem, 6svh); }
+.is-live .stops li { grid-area: 1 / 1; padding: 1.25rem 0 0; min-height: 11rem; opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s; }
+.is-live .stops li.is-current { opacity: 1; transform: none; }
+.is-live .stop__title { font-size: clamp(2rem, 3.2vw, 3rem); }
+@media (max-width: 819px) {
+  .is-live .journey__stage { grid-template: 1fr auto auto auto auto 1fr / minmax(0, 1fr); }
+  .is-live .dial { grid-area: 2 / 1; width: min(70vw, 42svh); margin: 1rem 0 1.5rem; }
+  .journey.is-live .label { grid-area: 3 / 1; margin-bottom: .75rem; }
+  .is-live .journey__stage .headline { grid-area: 4 / 1; }
+  .is-live .stops { grid-area: 5 / 1; margin-top: 1.25rem; }
+  .is-live .stops li { min-height: 9.5rem; padding-top: 1rem; }
+  .dial text { font-size: 17px; }
+}
 
 /* ---------- 8. Measured ---------- */
 .register { margin-top: 4rem; }
@@ -397,6 +433,38 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 }
 .register__number { font: 400 clamp(2.5rem, 4.6vw, 4.25rem)/1 var(--serif); letter-spacing: -.02em; }
 .register__source { font: 400 var(--fs-label)/1.5 var(--mono); }
+.register__source a { display: inline-block; padding-block: .3rem; }
+
+.measured.is-live { height: 220svh; padding: 0; }
+.is-live .measured__stage {
+  position: sticky; top: 0; height: 100svh; padding: 0 var(--gutter);
+  display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) min(34vw, 32rem); column-gap: 4vw;
+}
+.measured.is-live .label { grid-area: 1 / 1; margin: 1.75rem 0 1rem; }
+.is-live .measured__stage .headline { grid-area: 2 / 1; font-size: clamp(1.75rem, 2.7vw, 2.6rem); }
+.counter { grid-area: 3 / 1; align-self: center; padding-bottom: 4svh; }
+.counter__roll { position: relative; height: 1.12em; overflow: clip; overflow-clip-margin: 0px; font: 400 clamp(6rem, 13.4vw, 14rem)/1.12 var(--serif); letter-spacing: -.045em; font-variant-numeric: lining-nums; }
+.counter__roll > div { position: absolute; left: -.03em; top: 0; white-space: pre; transform-origin: 0 78%; }
+.counter__roll span { display: inline-block; }
+.counter__roll .is-word { margin-inline: .22em; font-size: .24em; font-style: italic; letter-spacing: -.01em; color: var(--yellow); }
+.counter__ghost { opacity: .16; }
+.counter__means { display: grid; min-height: 3.2em; margin-top: 1.25rem; font-size: 1.125rem; }
+.counter__means p { grid-area: 1 / 1; max-width: 34ch; opacity: 0; transition: opacity .25s; }
+.counter__means p.is-current { opacity: 1; }
+.counter__line { height: 1px; margin-top: 1.5rem; background: var(--line); }
+.counter__line i { display: block; height: 1px; background: var(--yellow); transform-origin: 0 50%; }
+.is-live .register { grid-area: 1 / 2 / -1; align-self: center; margin: 0; }
+.is-live .register li {
+  grid-template-columns: 2.5rem minmax(0, 1fr); gap: .15rem 0; padding-block: min(.9rem, 1.35svh); color: var(--mute);
+  opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .4s, color .25s;
+}
+.is-live .register li.is-in { opacity: 1; transform: none; }
+.is-live .register li.is-current { color: var(--text); }
+.is-live .register li::before { content: attr(data-index); grid-row: 1 / 3; font: 400 var(--fs-label)/1.9 var(--mono); }
+.is-live .register li.is-current::before { color: var(--yellow); }
+.is-live .register__number { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-live .register li p { font-size: .9375rem; line-height: 1.4; }
+.is-live .register li .register__source { font-size: var(--fs-label); }
 
 /* ---------- 9. Contact ---------- */
 .contact { display: grid; justify-items: center; align-content: center; min-height: 100svh; text-align: center; }

@@ -184,7 +184,7 @@ export function init(root, { reduced, small, short }) {
         wins[i].style.visibility = near ? '' : 'hidden';
         if (!near) return;
         wins[i].style.transform = `translateY(${(1 - enter) * 85 - leave * 85}svh) perspective(1400px) rotateY(-6deg) rotateX(2deg)`;
-        const t = clamp(q / (i === n - 1 ? 0.95 : HOLD)) * 3;
+        const t = clamp(q / (i === n - 1 ? 0.82 : HOLD)) * 3;
         draws[i](t);
         const step = Math.min(2, Math.floor(t));
         steps[i].forEach((li, k) => li.classList.toggle('is-current', k === step));
