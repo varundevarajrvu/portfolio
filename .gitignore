@@ -1,0 +1,3 @@
+# Raw portraits stay private: phone photos can carry a GPS location.
+assets/me/*-raw.*
+.DS_Store

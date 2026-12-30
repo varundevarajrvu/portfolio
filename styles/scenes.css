@@ -1,0 +1,108 @@
+/* Sections in reading order. This file is the finished, motion-free layout;
+   scenes add their pinned versions on top of it. */
+
+.section { padding: var(--section-y) var(--gutter); }
+.section > .label { margin-bottom: 2rem; }
+
+/* Until each scene is built, dark sections share one light and one board grid. */
+.hero::before, .work::before, .contact::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(50% 55% at 50% 58%, var(--glow), transparent 100%),
+    linear-gradient(var(--track) 1px, transparent 1px) 50% 0 / 64px 64px,
+    linear-gradient(90deg, var(--track) 1px, transparent 1px) 50% 0 / 64px 64px;
+}
+.work, .contact { position: relative; isolation: isolate; }
+
+/* ---------- 1. Nav and hero ---------- */
+.nav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem;
+  padding: 1.25rem var(--gutter); font-size: .9375rem;
+}
+.nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.nav__mark { font: 500 1.5rem/1 var(--serif); letter-spacing: -.02em; }
+.nav__mark:hover { text-decoration: none !important; }
+.nav__mark i { width: 7px; height: 7px; margin: .5em 0 0 3px; border-radius: 50%; background: var(--yellow); }
+.nav__links { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2.2vw, 2rem); }
+.nav__github { gap: .35em; }
+
+.hero { position: relative; isolation: isolate; }
+.hero__headline { font: 400 var(--fs-hero)/1.02 var(--serif); letter-spacing: -.02em; }
+.hero__headline em { color: var(--yellow); }
+.strip { overflow: clip; }
+.strip__track { display: flex; gap: 48px; width: max-content; }
+.strip li { width: 300px; }
+.strip img { width: 100%; height: auto; border-radius: 12px; }
+.hero__portrait img { width: auto; height: 60svh; margin-inline: auto; }
+.hero__copy, .hero__statement { padding-inline: var(--gutter); }
+
+/* ---------- 2. Chip ---------- */
+.chip .headline { font-weight: 500; }
+.chip__sentence { margin-top: 1.75rem; }
+.chip__numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2.5rem 2rem; margin-top: 4rem; }
+.chip__numbers strong { display: block; font: 400 clamp(2.25rem, 3.4vw, 3.25rem)/1.05 var(--serif); letter-spacing: -.02em; }
+.chip__numbers span { display: block; max-width: 24ch; margin-top: .5rem; }
+
+/* ---------- 3. About ---------- */
+.about__sentence { max-width: 24ch; text-wrap: pretty; }
+.about__sentence + p { margin-top: 2rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.facts strong { display: block; font: 400 1.75rem/1.1 var(--serif); letter-spacing: -.01em; }
+
+/* ---------- 4. Selected work ---------- */
+.shows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 4rem 2.5rem; }
+.show__screen { margin-bottom: 1.5rem; }
+.show__screen img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--r-window); }
+.show__screen figcaption { margin-top: .75rem; }
+.show__name { margin: .25rem 0 .75rem; font: 400 clamp(2rem, 3vw, 2.75rem)/1.05 var(--serif); letter-spacing: -.02em; }
+.show p:last-child { margin-top: 1rem; }
+.work__more { margin-top: 5rem; max-width: 80ch; line-height: 1.9; }
+
+/* ---------- 5. Core projects ---------- */
+.core { padding-block: 4rem; border-top: 1px solid var(--line); }
+.core:last-child { padding-bottom: 0; }
+.core__name { font: 400 clamp(3.5rem, 9vw, 8rem)/1 var(--serif); letter-spacing: -.03em; }
+.core__promise { margin-top: .75rem; font: italic 400 clamp(1.5rem, 2.4vw, 2.25rem)/1.2 var(--serif); }
+.core__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem; margin-block: 3rem; }
+.core__steps h4 { margin-bottom: .75rem; color: var(--text); }
+.core__steps p { color: var(--mute); }
+.core__links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; }
+
+/* ---------- 6. Stack ---------- */
+.skills { display: grid; gap: 2.5rem; margin-top: 3.5rem; }
+.skills h3 { margin-bottom: 1rem; }
+.skills ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.skills li { padding: .5rem 1.1rem; border: 1px solid var(--ink); border-radius: var(--r-pill); }
+.skills [data-kind="ink"] li { background: var(--ink); color: var(--text); }
+.skills [data-kind="yellow"] li { background: var(--yellow); border-color: var(--yellow); }
+
+/* ---------- 7. Journey ---------- */
+.stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 3rem 2.5rem; margin-top: 4rem; }
+.stops li { padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+.stop__title { margin: .5rem 0; font: 400 clamp(1.75rem, 2.4vw, 2.25rem)/1.1 var(--serif); letter-spacing: -.01em; }
+
+/* ---------- 8. Measured ---------- */
+.register { margin-top: 4rem; }
+.register li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 15rem; gap: .5rem 2.5rem; align-items: baseline;
+  padding-block: 1.5rem; border-top: 1px solid var(--line);
+}
+.register__number { font: 400 clamp(2.5rem, 4.6vw, 4.25rem)/1 var(--serif); letter-spacing: -.02em; }
+.register__source { font: 400 var(--fs-label)/1.5 var(--mono); }
+
+/* ---------- 9. Contact ---------- */
+.contact { display: grid; justify-items: center; align-content: center; min-height: 100svh; text-align: center; }
+.contact__headline { text-wrap: balance; margin-bottom: 2.5rem; font: 400 var(--fs-hero)/1.04 var(--serif); letter-spacing: -.02em; }
+.contact__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 2rem; }
+.contact__links a, .footer a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; color: var(--text); }
+
+.footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem;
+  margin-inline: var(--gutter); padding-block: .75rem; border-block: 1px solid var(--line-dark); margin-bottom: 1.5rem;
+}
+
+@media (max-width: 819px) {
+  .register li { grid-template-columns: minmax(0, 1fr); }
+  .contact__headline br { display: none; }
+}

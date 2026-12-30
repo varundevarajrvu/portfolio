@@ -3,332 +3,307 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Varun Devaraj — Portfolio</title>
-  <meta name="description" content="Varun Devaraj — AIML student at RV University building local-first AI tools: offline voice assistants, on-device dictation, privacy-preserving browser agents and more.">
-  <meta name="theme-color" content="#050505">
-  <meta property="og:title" content="Varun Devaraj — Portfolio">
-  <meta property="og:description" content="Local-first AI, from the browser to the bare metal.">
+  <title>Varun Devaraj, on-device AI and LLM systems engineer</title>
+  <meta name="description" content="Varun Devaraj builds voice, vision and language AI that runs on your own laptop. Second-year AI and ML student at RV University, Bengaluru, open to internships.">
+  <meta name="theme-color" content="#0B0D10">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d0c'/%3E%3Cpath d='M16 20l14 12-14 12' stroke='%237ee787' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 46h16' stroke='%237ee787' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <meta property="og:title" content="Varun Devaraj, on-device AI and LLM systems engineer">
+  <meta property="og:description" content="Voice, vision and language AI that runs on your own laptop.">
+  <link rel="canonical" href="https://portfolio-one-beige-33.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0D10'/%3E%3Cpath d='M10 22h8M10 32h8M10 42h8M46 22h8M46 32h8M46 42h8' stroke='%239AA3AD' stroke-width='3'/%3E%3Crect x='18' y='14' width='28' height='36' rx='4' fill='%23FFC629'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/me/hero-placeholder.svg" as="image" type="image/svg+xml" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/newsreader-display-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/scenes.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="top">
+  <!-- ============ 1. Hero ============ -->
+  <header class="hero on-dark" id="top">
     <nav class="nav" aria-label="Primary">
-      <a class="nav__logo" href="#top" aria-label="Varun Devaraj, back to top">~/varun<span>_</span></a>
-      <div class="nav__links">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <span class="nav__status"><i aria-hidden="true"></i>Open to internships</span>
+      <a class="nav__mark" href="#top" aria-label="varun, back to top">varun<i aria-hidden="true"></i></a>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav__github" href="https://github.com/varundevarajrvu" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
 
-    <h1 class="sr-only">Varun Devaraj, AIML student at RV University building AI that runs on your machine</h1>
-
-    <!-- Terminal: the full final state is written here so it reads without JS;
-         script.js replays it as a typing sequence, then leaves a live prompt. -->
-    <div class="term" data-term>
-      <div class="term__bar" aria-hidden="true">
-        <span class="term__dots"><i></i><i></i><i></i></span>
-        <span class="term__title">varun@rvu: ~/portfolio &mdash; zsh</span>
-        <span class="term__hint">click to skip</span>
-      </div>
-      <div class="term__body" data-term-body data-lenis-prevent>
-        <div class="term__line"><span class="t-user">varun@rvu</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">whoami</span></div>
-        <pre class="term__banner" aria-hidden="true">██    ██  █████  ██████  ██    ██ ███    ██
-██    ██ ██   ██ ██   ██ ██    ██ ████   ██
-██    ██ ███████ ██████  ██    ██ ██ ██  ██
- ██  ██  ██   ██ ██   ██ ██    ██ ██  ██ ██
-  ████   ██   ██ ██   ██  ██████  ██   ████</pre>
-        <p class="term__out"><strong>Varun Devaraj</strong> <span class="t-dim">&middot;</span> AIML student @ RV University</p>
-        <p class="term__out t-soft">I build AI that runs on your machine &mdash; voice, vision &amp; language models. No cloud.</p>
-
-        <div class="term__line"><span class="t-user">varun@rvu</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">ls projects/</span></div>
-        <p class="term__out term__ls">
-          <a href="#work" data-project="0">nyxa/</a>
-          <a href="#work" data-project="1">skryver/</a>
-          <a href="#work" data-project="2">dhristi/</a>
-          <a href="#work" data-project="3">moodsync/</a>
-          <a href="#work" data-project="4">tiny-gpt/</a>
-          <a href="#work" data-project="5">coders-zone/</a>
-          <a href="#work" data-project="6">chill-focus/</a>
-          <a href="#work" data-project="7">star-ride/</a>
-          <a href="#work" data-project="8">gazu/</a>
-        </p>
-
-        <div class="term__line"><span class="t-user">varun@rvu</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">cat now.txt</span></div>
-        <p class="term__out"><span class="t-user">&rarr;</span> SIH 2026 <span class="t-dim">&middot;</span> Team Dhristi (PS 26171)</p>
-        <p class="term__out"><span class="t-user">&rarr;</span> open to internships <span class="t-dim">&middot;</span> <a href="mailto:varundevaraj29@gmail.com">varundevaraj29@gmail.com</a></p>
-
-        <form class="term__line term__prompt" data-term-form autocomplete="off">
-          <span class="t-user">varun@rvu</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span>
-          <label class="sr-only" for="term-input">Terminal command</label>
-          <input id="term-input" class="term__input" type="text" spellcheck="false" autocapitalize="off" placeholder="type 'help'" enterkeyhint="go">
-        </form>
+    <div class="strip" aria-hidden="true">
+      <div class="strip__shift">
+        <ul class="strip__track">
+          <li><img src="assets/work/strip/tokenfloor.webp" width="640" height="400" alt="" decoding="async"></li>
+          <li><img src="assets/work/strip/nyxa.webp" width="640" height="400" alt="" decoding="async"></li>
+          <li><img src="assets/work/strip/dhristi.webp" width="640" height="400" alt="" decoding="async"></li>
+          <li><img src="assets/work/strip/skryver.webp" width="640" height="400" alt="" decoding="async"></li>
+          <li><img src="assets/work/strip/moodsync.webp" width="640" height="400" alt="" decoding="async"></li>
+          <li><img src="assets/work/strip/tinygpt.webp" width="640" height="400" alt="" decoding="async"></li>
+          <li><img src="assets/work/strip/chillfocus.webp" width="640" height="400" alt="" decoding="async"></li>
+        </ul>
       </div>
     </div>
 
-    <div class="hero__foot" aria-hidden="true">
-      <span>AIML &middot; RV University</span>
-      <span class="scroll-cue">Scroll for work <i></i></span>
-      <span>Portfolio &copy; 2026</span>
+    <div class="hero__portrait">
+      <img src="assets/me/hero-placeholder.svg" width="720" height="960" alt="" fetchpriority="high">
     </div>
+
+    <div class="hero__copy">
+      <p class="label">Varun Devaraj</p>
+      <h1 class="hero__headline"><span class="line"><span>On-device AI and </span></span><span class="line"><span><em>LLM systems</em> engineer</span></span></h1>
+      <a class="pill" href="#projects"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">See what I've built</span></a>
+    </div>
+    <p class="hero__statement">I build voice, vision and language AI that runs <strong>on your own laptop</strong>, so your data can stay there.</p>
   </header>
 
-  <!-- ============ MARQUEE ============ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>On-device ML</span><i>✦</i><span>Rust</span><i>✦</i><span>Speech &amp; voice</span><i>✦</i><span>Computer vision</span><i>✦</i><span>Privacy by design</span><i>✦</i><span>React</span><i>✦</i><span>Python</span><i>✦</i><span>Embedded</span><i>✦</i>
-      <span>On-device ML</span><i>✦</i><span>Rust</span><i>✦</i><span>Speech &amp; voice</span><i>✦</i><span>Computer vision</span><i>✦</i><span>Privacy by design</span><i>✦</i><span>React</span><i>✦</i><span>Python</span><i>✦</i><span>Embedded</span><i>✦</i>
-    </div>
-  </div>
-
-  <main>
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
-      <p class="eyebrow">01 / About</p>
-      <h2 class="statement" data-reveal>
-        I build AI that runs on <em class="grad">your machine.</em>
-      </h2>
-      <div class="about__grid">
-        <div class="about__copy" data-reveal>
-          <p>
-            I'm Varun, a second-year AIML student at RV University. Most of what I build keeps the model on the device:
-            a voice assistant with no cloud in the loop, a dictation app that makes zero network requests,
-            and a browser agent that literally cannot see your passwords.
-          </p>
-          <p>
-            When a project needs hardware, I wire that up too &mdash; ESP32 cameras, Pico-driven lights.
-            When I want to understand something properly, I build it from scratch, like a GPT trained on a laptop CPU.
-          </p>
-        </div>
-        <dl class="facts" data-reveal>
-          <div><dt>Studying</dt><dd>CSE (AIML), RV University</dd></div>
-          <div><dt>Year</dt><dd>2nd</dd></div>
-          <div><dt>Currently</dt><dd>SIH 2026 &middot; Team Dhristi (PS&nbsp;26171)</dd></div>
-          <div><dt>Focus</dt><dd>Local-first AI, speech, vision</dd></div>
-        </dl>
-      </div>
+  <main id="main" tabindex="-1">
+    <!-- ============ 2. The chip ============ -->
+    <section class="section chip on-bright" id="chip">
+      <p class="label">Why on-device</p>
+      <h2 class="headline">AI that works <br>with the wifi <br><em>switched off</em></h2>
+      <p class="chip__sentence">Small models, tuned hard, on hardware people already own.</p>
+      <ul class="chip__numbers">
+        <li><strong>150 to 350 ms</strong><span>typical speech to text in Nyxa, on a laptop</span></li>
+        <li><strong>0</strong><span>network requests when Skryver takes dictation</span></li>
+        <li><strong>393</strong><span>automated tests in Dhristi</span></li>
+        <li><strong>1.07M</strong><span>parameters in a GPT I wrote and trained on a CPU</span></li>
+      </ul>
     </section>
 
-    <!-- ============ WORK ============ -->
-    <section class="section work" id="work">
-      <div class="work__head">
-        <p class="eyebrow">02 / Selected work</p>
-        <h2 class="mega" data-reveal>Work<sup>09</sup></h2>
-      </div>
+    <!-- ============ 3. About ============ -->
+    <section class="section about on-light" id="about">
+      <h2 class="label">About me</h2>
+      <p class="headline about__sentence">I'm Varun, a second-year AI and ML student who builds AI that runs on <em>your own machine</em>, from the model runtime up to the app.</p>
+      <p>I like the hard part of small hardware: picking a model that fits, finding out why it's slow, and making it safe to hand real control to. When I want to understand something properly, I build it from scratch.</p>
+      <ul class="facts">
+        <li><strong>RV University</strong> <span class="mono">Bengaluru</span></li>
+        <li><strong>B.Tech</strong> <span class="mono">AI, ML and CSE</span></li>
+        <li><strong>2029</strong> <span class="mono">graduating</span></li>
+        <li><strong>Open</strong> <span class="mono">to internships</span></li>
+      </ul>
+    </section>
 
-      <div class="showcase" data-showcase>
-      <ol class="projects">
-        <li class="project" data-bg="assets/work/nyxa.webp" data-reveal>
-          <span class="project__index">01</span>
-          <div class="project__name">
-            <p class="project__kicker">Desktop AI &middot; Windows</p>
-            <h3 class="project__title">Nyxa</h3>
-            <p class="project__proof">150–350 ms local speech-to-text</p>
-          </div>
-          <div class="project__body">
-            <p>A voice assistant that runs entirely on your laptop. Wake word, speech recognition, intent parsing and execution are all local. A grammar resolves most commands instantly; misses fall back to a local LLM. Every action carries a permission tier that comes from the registry, never from the model. Hand-gesture control included.</p>
-            <ul class="chips"><li>Rust</li><li>Tauri v2</li><li>sherpa-onnx</li><li>Ollama</li><li>MediaPipe</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/nyxa" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://varundevarajrvu.github.io/nyxa/" target="_blank" rel="noopener">Site ↗</a>
-            </p>
-          </div>
+    <!-- ============ 4. Selected work ============ -->
+    <section class="section work on-dark" id="work">
+      <h2 class="label">Selected work</h2>
+      <ol class="shows">
+        <li class="show">
+          <figure class="show__screen">
+            <img src="assets/work/tokenfloor.webp" width="1440" height="900" alt="Tokenfloor home page: a blue sky, a toy train and the monthly cost of an example workload" loading="lazy" decoding="async">
+          </figure>
+          <p class="mono">LLM cost tool</p>
+          <h3 class="show__name">Tokenfloor</h3>
+          <p>Enter an LLM workload and get a ranked savings plan, with the formula and the risk behind every change.</p>
+          <p><a href="https://llm-cost-optimizer-tau.vercel.app" target="_blank" rel="noopener">Open the live site<span class="sr-only">: Tokenfloor</span> <span aria-hidden="true">↗</span></a></p>
         </li>
-
-        <li class="project" data-bg="assets/work/skryver.webp" data-reveal>
-          <span class="project__index">02</span>
-          <div class="project__name">
-            <p class="project__kicker">Desktop AI &middot; Windows</p>
-            <h3 class="project__title">Skryver</h3>
-            <p class="project__proof">0 network requests</p>
-          </div>
-          <div class="project__body">
-            <p>Private, fully offline voice dictation. Hold a hotkey, speak, and cleaned-up text is typed into whatever app you're in. Speech recognition (Parakeet / Moonshine) and grammar cleanup (Qwen2.5-1.5B on llama.cpp) both run on your CPU. Ships as a tray app with a personal dictionary.</p>
-            <ul class="chips"><li>Rust</li><li>Tauri</li><li>sherpa-onnx</li><li>llama.cpp</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/skryver" target="_blank" rel="noopener">GitHub ↗</a>
-            </p>
-          </div>
+        <li class="show">
+          <figure class="show__screen">
+            <img src="assets/work/moodsync.webp" width="1600" height="900" alt="MoodSync dashboard in demo mode, showing a calm reading with matching light and music" loading="lazy" decoding="async">
+          </figure>
+          <p class="mono">IoT and ML</p>
+          <h3 class="show__name">MoodSync</h3>
+          <p>A camera reads your expression, and the room answers with light and music. It steers you to calm instead of copying your mood.</p>
+          <p><a href="https://github.com/varundevarajrvu/moodsync" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: MoodSync</span> <span aria-hidden="true">↗</span></a></p>
         </li>
-
-        <li class="project" data-bg="assets/work/dhristi.webp" data-reveal>
-          <span class="project__index">03</span>
-          <div class="project__name">
-            <p class="project__kicker">Browser security &middot; SIH 2026</p>
-            <h3 class="project__title">Dhristi</h3>
-            <p class="project__proof">3 independent fail-safe layers</p>
-          </div>
-          <div class="project__body">
-            <p>A Chrome extension that lets a browser agent see the page without ever seeing your PII. Object detection runs on-device via WebGPU; sensitive fields are blacked out of the screenshot and stripped from the DOM before anything leaves the client, an egress assertion re-checks every request, and an action guard refuses writes to sensitive fields. Built with a six-person RVU team for ISRO's problem statement 26171.</p>
-            <ul class="chips"><li>Chrome MV3</li><li>WebGPU</li><li>Transformers.js</li><li>FastAPI</li><li>Python</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/sih" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://francisreubenr-rvu.github.io/sih-2026/" target="_blank" rel="noopener">Team site ↗</a>
-            </p>
-          </div>
+        <li class="show">
+          <figure class="show__screen">
+            <img src="assets/work/tinygpt.webp" width="1600" height="1000" alt="tiny-gpt in a terminal: a training log, then text generated in the style of Sherlock Holmes" loading="lazy" decoding="async">
+          </figure>
+          <p class="mono">ML from scratch</p>
+          <h3 class="show__name">tiny-gpt</h3>
+          <p>A GPT with its own tokenizer and training loop, trained on Sherlock Holmes in about an hour on a laptop CPU.</p>
+          <p><a href="https://github.com/varundevarajrvu/tiny-gpt" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: tiny-gpt</span> <span aria-hidden="true">↗</span></a></p>
         </li>
-
-        <li class="project" data-bg="assets/work/moodsync.webp" data-reveal>
-          <span class="project__index">04</span>
-          <div class="project__name">
-            <p class="project__kicker">IoT + ML</p>
-            <h3 class="project__title">MoodSync</h3>
-            <p class="project__proof">Camera &rarr; mood &rarr; light + music</p>
-          </div>
-          <div class="project__body">
-            <p>A camera reads your expression, a Python "brain" classifies it into one of five moods with the FER+ model, and the room responds: a Pico-driven RGB lamp shifts colour, a matching song plays, and a live dashboard mirrors it all. The policy is <em>regulate, not mirror</em> &mdash; a stressed reading pulls the room toward calm.</p>
-            <ul class="chips"><li>Python</li><li>OpenCV</li><li>ONNX Runtime</li><li>ESP32-CAM</li><li>Raspberry Pi Pico</li><li>React</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/moodsync" target="_blank" rel="noopener">GitHub ↗</a>
-            </p>
-          </div>
+        <li class="show">
+          <figure class="show__screen">
+            <img src="assets/work/chillfocus.webp" width="1600" height="1000" alt="Chill / Focus start screen with a choice between Chill and Focus" loading="lazy" decoding="async">
+          </figure>
+          <p class="mono">Web app</p>
+          <h3 class="show__name">Chill / Focus</h3>
+          <p>A study companion with a drift-free timer and brown noise made live in the browser. No accounts, no tracking.</p>
+          <p><a href="https://chill-focus.vercel.app" target="_blank" rel="noopener">Open the live site<span class="sr-only">: Chill / Focus</span> <span aria-hidden="true">↗</span></a></p>
         </li>
-
-        <li class="project" data-bg="assets/work/tinygpt.webp" data-reveal>
-          <span class="project__index">05</span>
-          <div class="project__name">
-            <p class="project__kicker">ML from scratch</p>
-            <h3 class="project__title">tiny-gpt</h3>
-            <p class="project__proof">~1.07M params &middot; ~1 h on a laptop CPU</p>
-          </div>
-          <div class="project__body">
-            <p>A GPT-style language model written from scratch and trained without a GPU: a byte-level BPE tokenizer, a 4-layer decoder-only transformer, a resumable training loop and a CLI chat. Trained on the complete Sherlock Holmes canon, it nails Victorian style and fails on sense &mdash; exactly the expected result at this scale, documented honestly.</p>
-            <ul class="chips"><li>Python</li><li>PyTorch</li><li>BPE</li><li>Transformers</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/tiny-gpt" target="_blank" rel="noopener">GitHub ↗</a>
-            </p>
-          </div>
-        </li>
-
-        <li class="project" data-bg="assets/work/coderszone.webp" data-reveal>
-          <span class="project__index">06</span>
-          <div class="project__name">
-            <p class="project__kicker">EdTech platform</p>
-            <h3 class="project__title">Coder's Zone</h3>
-            <p class="project__proof">4 languages, real compilers</p>
-          </div>
-          <div class="project__body">
-            <p>An attempt-first coding practice platform. Solve in C, C++, Java or Python, get judged against real tests on a real compiler, and only then unlock the worked solution with a line-by-line explanation generated by Claude. Problems are pure data; magic-link accounts via Supabase.</p>
-            <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>Supabase</li><li>Claude API</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/coders-zone" target="_blank" rel="noopener">GitHub ↗</a>
-            </p>
-          </div>
-        </li>
-
-        <li class="project" data-bg="assets/work/chillfocus.webp" data-reveal>
-          <span class="project__index">07</span>
-          <div class="project__name">
-            <p class="project__kicker">Web app</p>
-            <h3 class="project__title">Chill / Focus</h3>
-            <p class="project__proof">Drift-free timer &middot; 3 focus levels</p>
-          </div>
-          <div class="project__body">
-            <p>A two-mode study companion. Focus mode is a levelled pomodoro with ambient sound (including brown noise synthesised live with the Web Audio API) and a notes panel; Chill mode has music and mini-games. Each mode has its own motion language. No backend, no accounts, no tracking.</p>
-            <ul class="chips"><li>React 19</li><li>TypeScript</li><li>Tailwind v4</li><li>Zustand</li><li>Framer Motion</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/chill-focus" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://chill-focus.vercel.app" target="_blank" rel="noopener">Live ↗</a>
-            </p>
-          </div>
-        </li>
-
-        <li class="project" data-bg="assets/work/starride.webp" data-reveal>
-          <span class="project__index">08</span>
-          <div class="project__name">
-            <p class="project__kicker">Full-stack</p>
-            <h3 class="project__title">Star Ride</h3>
-            <p class="project__proof">Deployed on Render + Aiven</p>
-          </div>
-          <div class="project__body">
-            <p>A bike-rental site with bcrypt-hashed auth, bookings with transaction records, profiles with booking history, password reset flows and an admin dashboard. The server creates its own schema and seed data on first boot, so it deploys with a single environment variable.</p>
-            <ul class="chips"><li>Node.js</li><li>Express</li><li>MySQL</li><li>bcrypt</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/star-ride" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://star-ride-cidx.onrender.com" target="_blank" rel="noopener">Live ↗</a>
-            </p>
-          </div>
-        </li>
-
-        <li class="project" data-bg="assets/work/gazu.webp" data-reveal>
-          <span class="project__index">09</span>
-          <div class="project__name">
-            <p class="project__kicker">Frontend</p>
-            <h3 class="project__title">GAZU</h3>
-            <p class="project__proof">0 dependencies &middot; AA contrast</p>
-          </div>
-          <div class="project__body">
-            <p>An editorial storefront for a fictional fashion brand in plain HTML, CSS and ~60 lines of JS. Mobile is recomposed rather than scaled, and every departure from the design brief &mdash; like darkening muted text to clear WCAG AA &mdash; is measured and written down.</p>
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <p class="project__links">
-              <a href="https://github.com/varundevarajrvu/gazu" target="_blank" rel="noopener">GitHub ↗</a>
-            </p>
-          </div>
+        <li class="show">
+          <figure class="show__screen">
+            <img src="assets/work/coderszone.webp" width="1600" height="1000" alt="Coder's Zone problem page with a code editor" loading="lazy" decoding="async"><figcaption class="mono">Interface preview</figcaption>
+          </figure>
+          <p class="mono">Learning platform</p>
+          <h3 class="show__name">Coder's Zone</h3>
+          <p>Try the problem first, get judged by a real compiler in four languages, and only then see the solution.</p>
+          <p><a href="https://github.com/varundevarajrvu/coders-zone" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: Coder's Zone</span> <span aria-hidden="true">↗</span></a></p>
         </li>
       </ol>
+      <p class="mono work__more">More on GitHub: <a href="https://github.com/varundevarajrvu/bluetooth-device-finder" target="_blank" rel="noopener">Locate <span aria-hidden="true">↗</span></a>, an Android app that warns you when you leave a Bluetooth device behind, and <a href="https://github.com/varundevarajrvu/hark" target="_blank" rel="noopener">Vector <span aria-hidden="true">↗</span></a>, a self-hosted personal agent.</p>
+    </section>
+
+    <!-- ============ 5. Core projects ============ -->
+    <section class="section projects on-dark" id="projects">
+      <h2 class="label">Core projects</h2>
+      <article class="core" id="dhristi">
+        <header>
+          <p class="mono">Browser security, SIH 2026</p>
+          <h3 class="core__name">Dhristi</h3>
+          <p class="core__promise accent">A browser agent that can't see your passwords.</p>
+        </header>
+        <ol class="core__steps">
+          <li><h4 class="mono">The problem</h4><p>Browser agents work by sending your screen to a cloud model. That screen can hold passwords, ID numbers and faces.</p></li>
+          <li><h4 class="mono">What I built</h4><p>A Chrome extension that finds private fields on the device, blacks them out of the screenshot and strips them from the page data before anything is sent. Built with a six-person RV University team for ISRO's problem statement 26171.</p></li>
+          <li><h4 class="mono">The proof</h4><p>Told to fill in a password, the model typed the word from the instruction, not the real one on the page. It had never seen it. Then the action guard blocked the write anyway.</p></li>
+        </ol>
+        <p class="mono core__stack">Chrome MV3 · WebGPU · Transformers.js · FastAPI · Python</p>
+        <p class="core__links"><a class="pill" href="https://github.com/varundevarajrvu/sih" target="_blank" rel="noopener"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">View on GitHub<span class="sr-only">: Dhristi</span></span></a></p>
+      </article>
+      <article class="core" id="nyxa">
+        <header>
+          <p class="mono">Desktop AI, Windows</p>
+          <h3 class="core__name">Nyxa</h3>
+          <p class="core__promise accent">A voice assistant that asks before it breaks things.</p>
+        </header>
+        <ol class="core__steps">
+          <li><h4 class="mono">The problem</h4><p>Voice assistants stream your audio to a server, and one that can run commands can also delete your files.</p></li>
+          <li><h4 class="mono">What I built</h4><p>Wake word, speech recognition, intent and execution, all local. Every action has a permission tier that comes from a registry, never from the model, so no model output can raise its own access.</p></li>
+          <li><h4 class="mono">The proof</h4><p>Risky actions need a real mouse click, so sound in the room can't approve them. Every command, including the refused ones, goes into an audit log.</p></li>
+        </ol>
+        <p class="mono core__stack">Rust · Tauri v2 · sherpa-onnx · Ollama · MediaPipe</p>
+        <p class="core__links"><a class="pill" href="https://github.com/varundevarajrvu/nyxa" target="_blank" rel="noopener"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">View on GitHub<span class="sr-only">: Nyxa</span></span></a><a href="https://varundevarajrvu.github.io/nyxa/" target="_blank" rel="noopener">Visit the site<span class="sr-only">: Nyxa</span> <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <article class="core" id="skryver">
+        <header>
+          <p class="mono">Desktop AI, Windows</p>
+          <h3 class="core__name">Skryver</h3>
+          <p class="core__promise accent">Dictation that never leaves the room.</p>
+        </header>
+        <ol class="core__steps">
+          <li><h4 class="mono">The problem</h4><p>Good dictation tools send your voice to the cloud. Offline ones are slow or leave you with a mess to clean up.</p></li>
+          <li><h4 class="mono">What I built</h4><p>Hold a key, speak, and text lands in whatever app you're in. Speech recognition and an optional grammar cleanup both run on the CPU.</p></li>
+          <li><h4 class="mono">The proof</h4><p>Raw dictation landed in about 350 to 700 ms on a real mic on an i5 laptop. Getting there meant tracing one slowdown to a Windows power plan that was choking the CPU, and another to an outdated speech runtime inside a Rust binding.</p></li>
+        </ol>
+        <p class="mono core__stack">Rust · Tauri · sherpa-onnx · llama.cpp</p>
+        <p class="core__links"><a class="pill" href="https://github.com/varundevarajrvu/skryver" target="_blank" rel="noopener"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">View on GitHub<span class="sr-only">: Skryver</span></span></a></p>
+      </article>
+    </section>
+
+    <!-- ============ 6. Stack ============ -->
+    <section class="section stack on-light" id="stack">
+      <p class="label">Stack</p>
+      <h2 class="headline">The stack, <em>yours to throw</em></h2>
+      <div class="skills">
+        <div class="skills__group" data-kind="ink">
+          <h3 class="mono">Models and inference</h3>
+          <ul><li>PyTorch</li><li>ONNX Runtime</li><li>sherpa-onnx</li><li>llama.cpp</li><li>Ollama</li><li>Transformers.js</li><li>MediaPipe</li><li>OpenCV</li><li>WebGPU</li></ul>
+        </div>
+        <div class="skills__group" data-kind="yellow">
+          <h3 class="mono">Systems and languages</h3>
+          <ul><li>Rust</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>SQL</li><li>Tauri</li><li>FastAPI</li><li>Kotlin</li></ul>
+        </div>
+        <div class="skills__group" data-kind="outline">
+          <h3 class="mono">Web and hardware</h3>
+          <ul><li>React</li><li>Next.js</li><li>Tailwind</li><li>Node</li><li>Supabase</li><li>MySQL</li><li>Chrome extensions</li><li>ESP32-CAM</li><li>Pi Pico</li></ul>
+        </div>
       </div>
     </section>
 
-    <!-- ============ STACK ============ -->
-    <section class="section stack" id="stack">
-      <p class="eyebrow">03 / Stack</p>
-      <h2 class="mega" data-reveal>Toolbox</h2>
-      <div class="stack__grid">
-        <div class="stack__group" data-reveal>
-          <h3>Languages</h3>
-          <ul><li>Rust</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>SQL</li></ul>
-        </div>
-        <div class="stack__group" data-reveal>
-          <h3>ML &amp; AI</h3>
-          <ul><li>PyTorch</li><li>ONNX Runtime</li><li>sherpa-onnx</li><li>llama.cpp</li><li>Ollama</li><li>OpenCV</li><li>MediaPipe</li><li>Transformers.js</li></ul>
-        </div>
-        <div class="stack__group" data-reveal>
-          <h3>Web</h3>
-          <ul><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Node / Express</li><li>FastAPI</li></ul>
-        </div>
-        <div class="stack__group" data-reveal>
-          <h3>Platforms &amp; hardware</h3>
-          <ul><li>Tauri</li><li>Chrome extensions</li><li>Supabase</li><li>MySQL</li><li>ESP32-CAM</li><li>Raspberry Pi Pico</li></ul>
-        </div>
-      </div>
+    <!-- ============ 7. Journey ============ -->
+    <section class="section journey on-bright" id="journey">
+      <p class="label">Journey</p>
+      <h2 class="headline">Six months, <em>shipped out loud</em></h2>
+      <ol class="stops">
+        <li data-dial="2025">
+          <p class="mono">2025</p>
+          <h3 class="stop__title">Started at RV University</h3>
+          <p>B.Tech in AI, ML and CSE, Bengaluru.</p>
+        </li>
+        <li data-dial="Jul">
+          <p class="mono">July 2026</p>
+          <h3 class="stop__title">Six projects started</h3>
+          <p>Skryver, Coder's Zone, tiny-gpt, Nyxa, Chill / Focus and MoodSync, all in one month.</p>
+        </li>
+        <li data-dial="Sep">
+          <p class="mono">September 2026</p>
+          <h3 class="stop__title">Dhristi</h3>
+          <p>On-device privacy for browser agents, for Smart India Hackathon 2026.</p>
+        </li>
+        <li data-dial="Oct">
+          <p class="mono">October 2026</p>
+          <h3 class="stop__title">Locate</h3>
+          <p>An Android app that warns you when you leave a Bluetooth device behind.</p>
+        </li>
+        <li data-dial="Dec">
+          <p class="mono">December 2026</p>
+          <h3 class="stop__title">Tokenfloor</h3>
+          <p>An LLM cost optimizer, live and free to use.</p>
+        </li>
+        <li data-dial="Next">
+          <p class="mono">2027</p>
+          <h3 class="stop__title">An internship</h3>
+          <p>On-device AI, inference or LLM systems.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <p class="eyebrow">04 / Contact</p>
-      <h2 class="contact__title" data-reveal>Got something <em class="grad">to build?</em></h2>
-      <p class="contact__copy" data-reveal>Open to internships, collaborations and hackathon teams. Email is the fastest way to reach me.</p>
-      <div class="contact__email" data-reveal>
-        <a href="mailto:varundevaraj29@gmail.com">varundevaraj29@gmail.com</a>
-        <button class="contact__copybtn" type="button" data-copy="varundevaraj29@gmail.com" aria-label="Copy email address">Copy</button>
-      </div>
-      <div class="contact__links" data-reveal>
-        <a class="pill pill--lg" href="mailto:varundevaraj29@gmail.com">Email me ↗</a>
-        <a class="pill pill--lg pill--ghost" href="https://github.com/varundevarajrvu" target="_blank" rel="noopener">GitHub ↗</a>
-        <!-- LinkedIn: uncomment and paste your profile URL
-        <a class="pill pill--lg pill--ghost" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn ↗</a>
-        -->
-      </div>
+    <!-- ============ 8. Measured ============ -->
+    <section class="section measured on-dark" id="measured">
+      <p class="label">Measured</p>
+      <h2 class="headline">The numbers, <em>and where they live</em></h2>
+      <ol class="register">
+        <li>
+          <p class="register__number">350 to 700 ms</p>
+          <p>Skryver, key release to text, raw dictation without AI cleanup, i5-1334U laptop</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/skryver/blob/HEAD/progress.md" target="_blank" rel="noopener">skryver progress.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+        <li>
+          <p class="register__number">150 to 350 ms</p>
+          <p>Nyxa, typical time to a local transcript</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/nyxa/blob/HEAD/README.md" target="_blank" rel="noopener">nyxa README.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+        <li>
+          <p class="register__number">780 to 880 ms</p>
+          <p>Dhristi, on-device object detection once warm, 4 samples</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/sih/blob/HEAD/README.md" target="_blank" rel="noopener">sih README.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+        <li>
+          <p class="register__number">393</p>
+          <p>Dhristi, automated tests, all passing when last logged</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/sih/blob/HEAD/README.md" target="_blank" rel="noopener">sih README.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+        <li>
+          <p class="register__number">1.7x</p>
+          <p>How much slower the outdated speech runtime inside a Rust binding ran, found while profiling Skryver</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/skryver/blob/HEAD/progress.md" target="_blank" rel="noopener">skryver progress.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+        <li>
+          <p class="register__number">1,071,872</p>
+          <p>tiny-gpt, parameters, trained on a laptop CPU in about an hour</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/tiny-gpt/blob/HEAD/README.md" target="_blank" rel="noopener">tiny-gpt README.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+        <li>
+          <p class="register__number">51</p>
+          <p>Tokenfloor, model prices, each with its source and date</p>
+          <p class="register__source"><a href="https://github.com/varundevarajrvu/llm-cost-optimizer/blob/HEAD/README.md" target="_blank" rel="noopener">llm-cost-optimizer README.md <span aria-hidden="true">↗</span></a></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 9. Contact ============ -->
+    <section class="section contact on-dark" id="contact">
+      <p class="label">Contact</p>
+      <h2 class="contact__headline">Got a model that needs <br>to run <em class="accent">anywhere</em>?</h2>
+      <a class="pill" href="mailto:varundevaraj29@gmail.com"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">varundevaraj29@gmail.com</span></a>
+      <ul class="contact__links mono">
+        <li><a href="https://github.com/varundevarajrvu" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="footer">
-    <span>© 2026 Varun Devaraj</span>
-    <span>Hand-built &middot; no framework</span>
-    <a href="#top">Back to top ↑</a>
+  <footer class="footer on-dark mono">
+    <p>© 2026 Varun Devaraj</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
-
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="script.js" defer></script>
 </body>
 </html>

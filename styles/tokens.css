@@ -1,0 +1,71 @@
+/* Every colour on the page is defined here.
+   The only exceptions are the recreated app windows and the project screenshots. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-display-normal.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-display-italic.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Departure Mono";
+  src: url("../assets/fonts/departure-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0B0D10;
+  --graphite: #161A20;
+  --text: #F3F4F0;
+  --mute: #9AA3AD;
+  --yellow: #FFC629;
+  --yellow-mid: #FFD65C;
+  --yellow-pale: #FFE79A;
+  --wafer: #DDE3E8;
+  --slate: #4A5560;
+  --cobalt: #2B4BD8;
+
+  /* Derived */
+  --bright: linear-gradient(180deg, var(--yellow) 0%, var(--yellow-mid) 45%, var(--yellow-pale) 100%);
+  --glow: rgba(255, 198, 41, .07);
+  --track: rgba(255, 255, 255, .04);
+  --line-dark: rgba(243, 244, 240, .16);
+  --line-light: rgba(11, 13, 16, .2);
+  --ink-0: rgba(11, 13, 16, 0);
+  --ink-70: rgba(11, 13, 16, .7);
+
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Departure Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(2.6rem, 5.2vw, 5rem);
+  --fs-section: clamp(2.2rem, 4.4vw, 4.25rem);
+  --fs-number: clamp(6rem, 17vw, 16rem);
+  --fs-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --fs-label: .75rem;
+
+  --gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --section-y: clamp(5rem, 11vw, 9.5rem);
+
+  --r-panel: 28px;
+  --r-window: 16px;
+  --r-pill: 999px;
+
+  /* power3.out */
+  --ease-out: cubic-bezier(.215, .61, .355, 1);
+}

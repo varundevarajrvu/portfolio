@@ -1,0 +1,92 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { background: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font: 400 var(--fs-body)/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4 { font-weight: 400; }
+p { max-width: 62ch; text-wrap: pretty; }
+
+/* Focus: a two-tone ring, so one half always contrasts with the surface. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--yellow);
+  border-radius: 4px;
+}
+.on-bright :focus-visible, .on-light :focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 6px var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: absolute; left: var(--gutter); top: 0; z-index: 100;
+  padding: .75rem 1.25rem; background: var(--yellow); color: var(--ink);
+  border-radius: var(--r-pill); transform: translateY(-200%);
+}
+.skip:focus { transform: translateY(1rem); }
+
+/* ---------- Surfaces ---------- */
+.on-dark { background: var(--ink); color: var(--text); --accent: var(--yellow); --soft: var(--mute); --line: var(--line-dark); }
+.on-light { background: var(--wafer); color: var(--ink); --accent: var(--cobalt); --soft: var(--slate); --line: var(--line-light); }
+.on-bright { background: var(--bright); color: var(--ink); --accent: var(--ink); --soft: var(--ink); --line: var(--line-light); }
+
+/* ---------- Type ---------- */
+.headline {
+  font: 400 var(--fs-section)/1.04 var(--serif);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.headline em, .accent { font-style: italic; color: var(--accent); }
+
+.label, .mono {
+  font: 400 var(--fs-label)/1.5 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.mono { color: var(--soft); }
+.label { display: flex; align-items: center; gap: .75rem; max-width: none; }
+.label::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--accent); }
+.on-light .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- Pill button ----------
+   The dark disc sits in a full-width rail, so moving the rail by its own
+   width minus the disc carries the disc to the far end using transform only. */
+.pill {
+  --disc: 44px;
+  --pad: 6px;
+  position: relative; display: inline-flex; align-items: center;
+  min-height: calc(var(--disc) + var(--pad) * 2);
+  padding: 0 1.75rem 0 calc(var(--disc) + var(--pad) + 1rem);
+  background: var(--text); color: var(--ink);
+  border-radius: var(--r-pill); overflow: clip;
+  font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.on-bright .pill, .on-light .pill { background: var(--ink); color: var(--text); }
+.pill:focus-visible { border-radius: var(--r-pill); }
+.pill__rail { position: absolute; inset: var(--pad); pointer-events: none; transition: transform .35s var(--ease-out); }
+.pill__disc {
+  display: grid; place-items: center; width: var(--disc); height: var(--disc);
+  border-radius: 50%; background: var(--ink); color: var(--text);
+}
+.on-bright .pill__disc, .on-light .pill__disc { background: var(--text); color: var(--ink); }
+.pill__disc svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.pill__text { transition: transform .35s var(--ease-out); }
+@media (hover: hover) {
+  .pill:hover .pill__rail { transform: translateX(calc(100% - var(--disc))); }
+  .pill:hover .pill__text { transform: translateX(calc((var(--disc) + var(--pad) + 1rem - 1.75rem) * -1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
