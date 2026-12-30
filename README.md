@@ -35,7 +35,7 @@ Colours, type and spacing are in `styles/tokens.css`. The recreated app windows 
 - **A number in Measured**: change it in `index.html` and check that the linked file still says the same thing.
 - **A project in the theatre**: copy an `<li class="show">` and give it its own `id`. The terminal's `ls` picks it up. An optional `data-loop="name"` plays `assets/loops/name.webm` or `.mp4`. Keep loops short, silent and under about 350 KB.
 - **A skill**: add an `<li>` to its group. The disc is made from it.
-- **The hero photo**: replace `assets/me/hero-placeholder.svg`, in the hero, in About and in the preload link. Then make `assets/og.png` again (1200x630).
+- **The portrait**: `assets/me/hero-*` and `about-*` are cut-outs with a transparent background, each in two widths as AVIF and WebP. Replace all of them together, keep the names, and update `width` and `height` in `index.html` if the shape changes. Then make `assets/og.png` again (1200x630).
 
 Raw photos never go in this repo. `assets/me/*-raw.*` is ignored, because phone photos can carry a location. Strip the metadata from anything you export.
 

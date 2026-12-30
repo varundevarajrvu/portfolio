@@ -66,6 +66,12 @@
 .strip__toggle:hover { color: var(--text); }
 
 .hero__portrait { position: absolute; z-index: 1; inset: auto 0 0; height: 86%; pointer-events: none; }
+.hero__portrait picture { display: contents; }
+/* A dark suit on a dark board needs light behind it. */
+.hero__portrait::before {
+  content: ""; position: absolute; z-index: -1; inset: 4% 0 0; pointer-events: none;
+  background: radial-gradient(min(38vw, 62svh) 52% at 50% 48%, var(--backlight), var(--backlight-far) 55%, transparent);
+}
 .hero__portrait img { width: auto; max-width: none; height: calc(100% + 10px); margin-inline: auto; }
 .hero::after {
   content: ""; position: absolute; z-index: 2; inset: 45% 0 0; pointer-events: none;

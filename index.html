@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://portfolio-one-beige-33.vercel.app/assets/og.png">
   <link rel="canonical" href="https://portfolio-one-beige-33.vercel.app/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0D10'/%3E%3Cpath d='M10 22h8M10 32h8M10 42h8M46 22h8M46 32h8M46 42h8' stroke='%239AA3AD' stroke-width='3'/%3E%3Crect x='18' y='14' width='28' height='36' rx='4' fill='%23FFC629'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/me/hero-placeholder.svg" as="image" type="image/svg+xml" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/me/hero-460.avif 460w, assets/me/hero-730.avif 730w" imagesizes="(max-width: 819px) 45svh, 62svh" fetchpriority="high">
   <link rel="preload" href="assets/fonts/newsreader-display-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-display-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
@@ -82,7 +82,10 @@
     <button class="strip__toggle mono" type="button" aria-label="Pause the moving background" hidden>Pause</button>
 
     <div class="hero__portrait">
-      <img src="assets/me/hero-placeholder.svg" width="720" height="960" alt="" fetchpriority="high">
+      <picture>
+        <source type="image/avif" srcset="assets/me/hero-460.avif 460w, assets/me/hero-730.avif 730w" sizes="(max-width: 819px) 45svh, 62svh">
+        <img src="assets/me/hero-730.webp" srcset="assets/me/hero-460.webp 460w, assets/me/hero-730.webp 730w" sizes="(max-width: 819px) 45svh, 62svh" width="730" height="1015" alt="Portrait of Varun Devaraj" fetchpriority="high">
+      </picture>
     </div>
 
     <div class="hero__copy">
@@ -125,7 +128,10 @@
 
           <div class="about on-light" id="about">
             <figure class="about__portrait">
-              <img src="assets/me/hero-placeholder.svg" width="720" height="960" alt="" loading="lazy" decoding="async">
+              <picture>
+        <source type="image/avif" srcset="assets/me/about-480.avif 480w, assets/me/about-790.avif 790w" sizes="(max-width: 819px) 92vw, 34rem">
+        <img src="assets/me/about-790.webp" srcset="assets/me/about-480.webp 480w, assets/me/about-790.webp 790w" sizes="(max-width: 819px) 92vw, 34rem" width="790" height="930" alt="" loading="lazy" decoding="async">
+      </picture>
               <figcaption class="mono">Varun Devaraj, Bengaluru</figcaption>
             </figure>
             <div class="about__text">
