@@ -114,7 +114,7 @@
 
 /* The hero holds still while the next panel slides over it. The spacer is the
    distance it holds for; main is pulled up by the same amount to cover it. */
-main { position: relative; z-index: 1; }
+main { position: relative; z-index: 1; overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) {
   .js .hero { position: sticky; top: var(--hero-stick, 0px); }
   .js .hero-wrap::after { content: ""; display: block; height: 100svh; }
@@ -344,13 +344,45 @@ main { position: relative; z-index: 1; }
   .is-live .projects__names { bottom: .5rem; }
 }
 
+/* ---------- Curved sheets (stack, journey, measured) ---------- */
+.has-dome { position: relative; }
+.has-dome::before {
+  content: ""; position: absolute; z-index: 0; left: -20vw; top: -24vw; width: 140vw; height: 48vw;
+  border-radius: 50%; background: var(--sheet); transform: scaleY(var(--dome, 0)); pointer-events: none;
+}
+.stack { --sheet: var(--wafer); }
+.journey { --sheet: var(--yellow); }
+.measured { --sheet: var(--ink); }
+
 /* ---------- 6. Stack ---------- */
+.stack__head { position: relative; }
+.stack__head .label { margin-bottom: 1.75rem; }
 .skills { display: grid; gap: 2.5rem; margin-top: 3.5rem; }
 .skills h3 { margin-bottom: 1rem; }
 .skills ul { display: flex; flex-wrap: wrap; gap: .5rem; }
 .skills li { padding: .5rem 1.1rem; border: 1px solid var(--ink); border-radius: var(--r-pill); }
 .skills [data-kind="ink"] li { background: var(--ink); color: var(--text); }
 .skills [data-kind="yellow"] li { background: var(--yellow); border-color: var(--yellow); }
+
+.stack.is-live { height: 160svh; padding: 0; }
+.is-live .stack__stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.is-live .stack__head { padding: 2.5rem var(--gutter) 0; }
+/* The real list stays for screen readers while the discs, which are decoration, fall. */
+.is-live .skills { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.stack__key { position: absolute; right: var(--gutter); top: 6rem; line-height: 1.9; }
+.stack__key i { display: inline-block; width: 10px; height: 10px; margin-right: .75rem; border: 1px solid var(--ink); border-radius: 50%; }
+.stack__key i[data-kind="ink"] { background: var(--ink); }
+.stack__key i[data-kind="yellow"] { background: var(--yellow); }
+.stack__hint { margin-top: .5rem; color: var(--ink); }
+.disc {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--ink);
+  font-weight: 500; line-height: 1.1; text-align: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform;
+}
+.disc[data-kind="ink"] { background: var(--ink); color: var(--text); }
+.disc[data-kind="yellow"] { background: var(--yellow); }
+.disc[data-kind="outline"] { background: var(--wafer); }
+.disc.is-held { cursor: grabbing; }
+@media (max-width: 819px) { .stack__key { position: static; margin-top: 1.25rem; } }
 
 /* ---------- 7. Journey ---------- */
 .stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 3rem 2.5rem; margin-top: 4rem; }

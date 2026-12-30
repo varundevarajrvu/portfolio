@@ -3,6 +3,7 @@ import * as hero from './hero.js';
 import * as chip from './chip.js';
 import * as theatre from './theatre.js';
 import * as projects from './projects.js';
+import * as stack from './stack.js';
 
 const gsap = window.gsap;
 
@@ -25,6 +26,7 @@ const scenes = [
   [chip, '#chip'],
   [theatre, '#work'],
   [projects, '#projects'],
+  [stack, '#stack'],
 ];
 
 if (gsap) gsap.registerPlugin(window.ScrollTrigger);

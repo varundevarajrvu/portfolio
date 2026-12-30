@@ -46,3 +46,14 @@ export function onScreen(el, callback, options) {
   observer.observe(el);
   return () => observer.disconnect();
 }
+
+/** The curved top edge of a sheet: a dome above the section that flattens as it reaches the top. */
+export function sheet(root) {
+  root.classList.add('has-dome');
+  const trigger = follow(root, (p) => root.style.setProperty('--dome', 1 - p * p));
+  return () => {
+    trigger.kill();
+    root.classList.remove('has-dome');
+    root.style.removeProperty('--dome');
+  };
+}
