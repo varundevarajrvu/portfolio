@@ -1,5 +1,6 @@
 import * as scroll from './scroll.js';
 import * as hero from './hero.js';
+import * as chip from './chip.js';
 
 const gsap = window.gsap;
 
@@ -19,6 +20,7 @@ matchMedia('(min-width: 820px)').addEventListener('change', (e) => e.matches && 
 const scenes = [
   [scroll, 'html'],
   [hero, '.hero'],
+  [chip, '#chip'],
 ];
 
 if (gsap) gsap.registerPlugin(window.ScrollTrigger);

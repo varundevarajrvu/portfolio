@@ -121,18 +121,111 @@ main { position: relative; z-index: 1; }
   .js main { margin-top: -100svh; }
 }
 
-/* ---------- 2. Chip ---------- */
-.chip .headline { font-weight: 500; }
-.chip__sentence { margin-top: 1.75rem; }
-.chip__numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2.5rem 2rem; margin-top: 4rem; }
-.chip__numbers strong { display: block; font: 400 clamp(2.25rem, 3.4vw, 3.25rem)/1.05 var(--serif); letter-spacing: -.02em; }
-.chip__numbers span { display: block; max-width: 24ch; margin-top: .5rem; }
+/* ---------- 2 and 3. The chip, and About inside it ----------
+   First the plain version (no JavaScript, or reduced motion): face, numbers, About. */
+.board, .lid, .face__mark { display: none; }
+.face { padding: var(--section-y) var(--gutter); }
+.face .headline { margin: 2rem 0 1.75rem; font-weight: 500; }
+.chip__numbers {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2.5rem 2rem;
+  padding: 5rem var(--gutter);
+}
+.chip__numbers strong {
+  display: block; font: 400 clamp(1.75rem, 3.3vw, 3.25rem)/1.05 var(--serif);
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.chip__numbers li > span { display: block; width: fit-content; max-width: 24ch; margin-top: .4rem; color: var(--mute); }
 
-/* ---------- 3. About ---------- */
-.about__sentence { max-width: 24ch; text-wrap: pretty; }
-.about__sentence + p { margin-top: 2rem; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 2rem; margin-top: 3.5rem; }
-.facts strong { display: block; font: 400 1.75rem/1.1 var(--serif); letter-spacing: -.01em; }
+.about { display: grid; gap: 2.5rem clamp(2.5rem, 5.5vw, 5.5rem); align-items: center; padding: var(--section-y) var(--gutter); }
+.about__portrait {
+  --cut: clamp(2.5rem, 5vw, 4.5rem);
+  position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 34rem; overflow: clip;
+  background: var(--yellow); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.about__portrait img { position: absolute; inset: 6% 0 auto; width: 100%; height: auto; }
+.about__portrait figcaption { position: absolute; inset: auto 0 0; padding: .7rem 1rem; background: var(--ink); color: var(--text); }
+.about__sentence { margin: 1.75rem 0; text-wrap: pretty; }
+.facts { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 1.5rem 1rem; margin-top: 2.5rem; }
+.facts strong { display: block; font: 400 clamp(1.35rem, 1.8vw, 1.75rem)/1.15 var(--serif); letter-spacing: -.01em; }
+@media (min-width: 820px) {
+  .about { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(4, auto); }
+}
+
+/* The pinned version. chip.js sets sizes and drives everything from one state object. */
+.open.is-live { --stage: 100svh; height: 560svh; background: none; }
+.is-live .open__stage { position: sticky; top: 0; height: var(--stage); overflow-x: clip; } /* the open lid swings past the edges */
+.is-live .open__scene { position: absolute; inset: 0; }
+.is-live .board, .is-live .face, .is-live .lid { display: block; position: absolute; inset: 0; }
+.is-live .board {
+  background:
+    radial-gradient(50% 55% at 50% 50%, var(--glow), transparent 100%),
+    linear-gradient(var(--track) 1px, transparent 1px) 50% 0 / 64px 64px,
+    linear-gradient(90deg, var(--track) 1px, transparent 1px) 50% 0 / 64px 64px,
+    var(--ink);
+}
+.board__spill {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--chip-w) * 3); height: calc(var(--chip-h) * 1.7);
+  margin: calc(var(--chip-h) * -.85) 0 0 calc(var(--chip-w) * -1.5);
+  background: radial-gradient(closest-side, var(--spill), transparent);
+}
+.board__traces { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--yellow); stroke-width: 1.5; }
+.board__traces circle { fill: var(--ink); }
+.board__pins {
+  position: absolute; width: 20px; height: calc(var(--chip-h) * .86); top: calc(50% - var(--chip-h) * .43);
+  right: calc(50% + var(--chip-w) / 2 - 1px); transform-origin: 100% 50%;
+  background: linear-gradient(transparent 34%, var(--mute) 34% 42%, var(--slate) 42% 66%, transparent 66%) 0 0 / 100% calc(100% / 9);
+}
+.board__pins + .board__pins { right: auto; left: calc(50% + var(--chip-w) / 2 - 1px); transform-origin: 0 50%; }
+.board__hint { position: absolute; left: 0; right: 0; top: calc(50% + var(--chip-h) / 2 + 1.1rem); max-width: none; text-align: center; }
+
+.is-live .face { display: grid; place-items: center; padding: 0; }
+.is-live .face__text { width: calc(var(--chip-w) * .86); text-align: center; }
+.is-live .face .label { justify-content: center; }
+/* Sized from the chip, so every word still fits once the mask has closed in. */
+.is-live .face .headline { margin: calc(var(--chip-h) * .055) 0 calc(var(--chip-h) * .045); font-size: calc(var(--chip-w) * .148); text-wrap: initial; white-space: nowrap; }
+.is-live .chip__sentence { font-size: clamp(.9375rem, calc(var(--chip-w) * .047), 1.125rem); line-height: 1.45; text-wrap: balance; margin-inline: auto; max-width: 25ch; }
+.is-live .face__mark {
+  display: block; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink);
+  left: calc(50% - var(--chip-w) / 2 + 16px); top: calc(50% - var(--chip-h) / 2 + 16px);
+}
+
+.is-live .chip__numbers { display: block; position: absolute; inset: 0; padding: 0; }
+.is-live .chip__numbers li { position: absolute; max-width: 15.5rem; }
+.is-live .chip__numbers li > strong { width: max-content; }
+.is-live .chip__numbers li.is-right > strong { margin-left: auto; }
+.is-live .chip__numbers li.is-right { text-align: right; }
+.is-live .chip__numbers li.is-right > span { margin-left: auto; }
+
+.is-live .about { position: absolute; inset: 0 0 auto; min-height: var(--stage); padding-block: 4rem; }
+.is-live .about .label { margin: 0; }
+.is-live .about__portrait { max-width: min(100%, 74svh * .8); }
+@media (min-width: 820px) {
+  .is-live .about__sentence { margin-block: min(1.75rem, 3svh); font-size: min(var(--fs-section), 7svh); }
+  .is-live .facts { margin-top: min(2.5rem, 4svh); }
+}
+
+@media (min-width: 820px) and (max-width: 1099px) {
+  .is-live .chip__numbers strong { font-size: 1.375rem; }
+  .facts { grid-template-columns: repeat(2, auto); }
+}
+
+.is-live .lid { perspective: 1600px; pointer-events: none; }
+.lid__half {
+  position: absolute; left: calc(50% - var(--chip-w) / 2); top: calc(50% - var(--chip-h) / 2);
+  width: calc(var(--chip-w) / 2); height: var(--chip-h); overflow: clip;
+  background: var(--bright) 0 calc((var(--stage) - var(--chip-h)) / -2) / 100% var(--stage);
+  border-radius: 14px 0 0 14px; transform-origin: 0 50%;
+}
+.lid__half + .lid__half { left: 50%; border-radius: 0 14px 14px 0; transform-origin: 100% 50%; }
+.lid__half::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--shade, 0); }
+
+@media (max-width: 819px) {
+  /* Sized for the window with the browser bars hidden, so no strip of board shows under the yellow. */
+  .open.is-live { --stage: 100lvh; }
+  .is-live .about { padding-block: 1.5rem 4rem; }
+  .is-live .chip__numbers li > span { font-size: .875rem; line-height: 1.4; text-wrap: balance; }
+}
 
 /* ---------- 4. Selected work ---------- */
 .shows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 4rem 2.5rem; }

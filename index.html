@@ -84,30 +84,55 @@
   </div>
 
   <main id="main" tabindex="-1">
-    <!-- ============ 2. The chip ============ -->
-    <section class="section chip on-bright" id="chip">
-      <p class="label">Why on-device</p>
-      <h2 class="headline">AI that works <br>with the wifi <br><em>switched off</em></h2>
-      <p class="chip__sentence">Small models, tuned hard, on hardware people already own.</p>
-      <ul class="chip__numbers">
+    <!-- ============ 2 and 3. The chip, and About inside it ============
+         Plain sections in reading order. chip.js stacks them on one pinned stage. -->
+    <section class="open on-dark" id="chip" aria-labelledby="chip-title">
+      <div class="open__stage">
+        <div class="open__scene">
+          <div class="board" aria-hidden="true">
+            <i class="board__spill"></i>
+            <svg class="board__traces"></svg>
+            <i class="board__pins"></i><i class="board__pins"></i>
+            <p class="board__hint mono">Scroll to open</p>
+          </div>
+
+          <div class="face on-bright">
+            <i class="face__mark" aria-hidden="true"></i>
+            <div class="face__text">
+              <p class="label">Why on-device</p>
+              <h2 class="headline" id="chip-title">AI that works <br>with the wifi <br><em>switched off</em></h2>
+              <p class="chip__sentence">Small models, tuned hard, on hardware people already own.</p>
+            </div>
+          </div>
+
+          <ul class="chip__numbers">
         <li><strong>150 to 350 ms</strong><span>typical speech to text in Nyxa, on a laptop</span></li>
         <li><strong>0</strong><span>network requests when Skryver takes dictation</span></li>
         <li><strong>393</strong><span>automated tests in Dhristi</span></li>
         <li><strong>1.07M</strong><span>parameters in a GPT I wrote and trained on a CPU</span></li>
       </ul>
-    </section>
 
-    <!-- ============ 3. About ============ -->
-    <section class="section about on-light" id="about">
-      <h2 class="label">About me</h2>
-      <p class="headline about__sentence">I'm Varun, a second-year AI and ML student who builds AI that runs on <em>your own machine</em>, from the model runtime up to the app.</p>
-      <p>I like the hard part of small hardware: picking a model that fits, finding out why it's slow, and making it safe to hand real control to. When I want to understand something properly, I build it from scratch.</p>
-      <ul class="facts">
+          <div class="about on-light" id="about">
+            <figure class="about__portrait">
+              <img src="assets/me/hero-placeholder.svg" width="720" height="960" alt="" loading="lazy" decoding="async">
+              <figcaption class="mono">Varun Devaraj, Bengaluru</figcaption>
+            </figure>
+            <div class="about__text">
+              <h2 class="label">About me</h2>
+              <p class="headline about__sentence">I'm Varun, a second-year AI and ML student who builds AI that runs on <em>your own machine</em>, from the model runtime up to the app.</p>
+              <p class="about__more">I like the hard part of small hardware: picking a model that fits, finding out why it's slow, and making it safe to hand real control to. When I want to understand something properly, I build it from scratch.</p>
+              <ul class="facts">
         <li><strong>RV University</strong> <span class="mono">Bengaluru</span></li>
         <li><strong>B.Tech</strong> <span class="mono">AI, ML and CSE</span></li>
         <li><strong>2029</strong> <span class="mono">graduating</span></li>
         <li><strong>Open</strong> <span class="mono">to internships</span></li>
       </ul>
+            </div>
+          </div>
+
+          <div class="lid" aria-hidden="true"><i class="lid__half"></i><i class="lid__half"></i></div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ 4. Selected work ============ -->

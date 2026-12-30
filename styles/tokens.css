@@ -43,6 +43,7 @@
   /* Derived */
   --bright: linear-gradient(180deg, var(--yellow) 0%, var(--yellow-mid) 45%, var(--yellow-pale) 100%);
   --glow: rgba(255, 198, 41, .07);
+  --spill: rgba(255, 231, 154, .5);
   --track: rgba(255, 255, 255, .04);
   --line-dark: rgba(243, 244, 240, .16);
   --line-light: rgba(11, 13, 16, .2);
