@@ -27,11 +27,11 @@ export function init(root, { reduced, small, short }) {
   const build = (row, ghost) => {
     const el = document.createElement('div');
     if (ghost) el.className = 'counter__ghost';
-    row.querySelector('.register__number').textContent.split(/(\s*[a-z]+\s*|)/).filter(Boolean).forEach((part) => {
+    row.querySelector('.register__number').textContent.split(/(\s*(?:to|ms)\s*|)/).filter(Boolean).forEach((part) => {
       const span = document.createElement('span');
       const word = part.trim();
       span.textContent = word;
-      if (/^[a-z]+$/.test(word)) span.className = 'is-word';
+      if (/^(to|ms)$/.test(word)) span.className = 'is-word';
       el.append(span);
     });
     roll.append(el);

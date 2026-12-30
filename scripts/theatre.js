@@ -71,7 +71,7 @@ export function init(root, { reduced, small, short }) {
     paused = !paused;
     status.classList.toggle('is-paused', paused);
     status.lastElementChild.textContent = paused ? 'paused' : 'now running';
-    status.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the product videos`);
+    status.setAttribute('aria-label', paused ? 'Paused. Play the product videos' : 'Now running. Pause the product videos');
     playVideos();
   }, { signal });
 

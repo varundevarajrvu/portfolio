@@ -18,6 +18,30 @@ menu.addEventListener('click', (e) => {
 // Turning a phone sideways can cross the breakpoint while the menu is open.
 matchMedia('(min-width: 820px)').addEventListener('change', (e) => e.matches && menu.close());
 
+/* ---------- Contact ---------- */
+const copy = document.querySelector('.contact__copy');
+const said = copy.nextElementSibling;
+let copied = 0;
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.setAttribute('aria-label', 'Copy the email address');
+  copy.addEventListener('click', async () => {
+    const address = document.querySelector('.contact__mail .pill__text').textContent;
+    const ok = await navigator.clipboard.writeText(address).then(() => true, () => false);
+    copy.textContent = ok ? 'copied' : 'not copied';
+    said.textContent = ok ? 'Email address copied' : 'The address could not be copied';
+    clearTimeout(copied);
+    copied = setTimeout(() => { copy.textContent = 'copy'; said.textContent = ''; }, 1500);
+  });
+}
+
+const clock = document.querySelector('.footer__clock');
+const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+const tick = () => { clock.lastElementChild.textContent = time.format(); };
+tick();
+clock.hidden = false;
+setInterval(tick, 5000);
+
 /* ---------- Scenes ----------
    Each scene exports init(root, { reduced, fine, small }) and returns destroy().
    matchMedia re-runs this whenever a condition changes, so scenes always
