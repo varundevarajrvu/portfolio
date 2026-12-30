@@ -14,6 +14,7 @@
   <link rel="preload" href="assets/me/hero-placeholder.svg" as="image" type="image/svg+xml" fetchpriority="high">
   <link rel="preload" href="assets/fonts/newsreader-display-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/scenes.css">
@@ -34,7 +35,24 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a class="nav__github" href="https://github.com/varundevarajrvu" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="nav__menu" type="button" aria-haspopup="dialog" data-menu-open>Menu</button>
     </nav>
+
+    <dialog class="menu on-dark" id="menu" aria-label="Menu">
+      <div class="menu__bar">
+        <span class="nav__mark" aria-hidden="true">varun<i></i></span>
+        <button class="nav__menu" type="button" data-menu-close>Close</button>
+      </div>
+      <ul class="menu__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://github.com/varundevarajrvu" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </dialog>
 
     <div class="strip" aria-hidden="true">
       <div class="strip__shift">
@@ -49,6 +67,7 @@
         </ul>
       </div>
     </div>
+    <button class="strip__toggle mono" type="button" aria-label="Pause the moving background" hidden>Pause</button>
 
     <div class="hero__portrait">
       <img src="assets/me/hero-placeholder.svg" width="720" height="960" alt="" fetchpriority="high">
@@ -305,5 +324,8 @@
     <p>© 2026 Varun Devaraj</p>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="scripts/main.js" type="module"></script>
 </body>
 </html>

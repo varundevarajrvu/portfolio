@@ -1,0 +1,31 @@
+import * as hero from './hero.js';
+
+const gsap = window.gsap;
+
+/* ---------- Phone menu ---------- */
+const menu = document.getElementById('menu');
+document.querySelector('[data-menu-open]').addEventListener('click', () => menu.showModal());
+menu.addEventListener('click', (e) => {
+  if (e.target.closest('[data-menu-close], a')) menu.close();
+});
+// Turning a phone sideways can cross the breakpoint while the menu is open.
+matchMedia('(min-width: 820px)').addEventListener('change', (e) => e.matches && menu.close());
+
+/* ---------- Scenes ----------
+   Each scene exports init(root, { reduced, fine, small }) and returns destroy().
+   matchMedia re-runs this whenever a condition changes, so scenes always
+   rebuild from a clean state. The page is complete without any of it. */
+const scenes = [[hero, '#top']];
+
+gsap?.matchMedia().add(
+  {
+    reduced: '(prefers-reduced-motion: reduce)',
+    fine: '(hover: hover) and (pointer: fine)',
+    small: '(max-width: 819px)',
+    any: 'all',
+  },
+  ({ conditions }) => {
+    const running = scenes.map(([scene, root]) => scene.init(document.querySelector(root), conditions));
+    return () => running.forEach((destroy) => destroy());
+  },
+);
