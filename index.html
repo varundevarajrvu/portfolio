@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/scenes.css">
+  <link rel="stylesheet" href="styles/windows.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -206,8 +207,22 @@
 
     <!-- ============ 5. Core projects ============ -->
     <section class="section projects on-dark" id="projects">
+      <div class="projects__stage">
       <h2 class="label">Core projects</h2>
       <article class="core" id="dhristi">
+        <div class="window window--dhristi" role="img" aria-label="Recreated interface. A sign-up form with demo data. Dhristi finds the fields and blacks out the email and password, then blocks an attempt to type into the password field.">
+          <div class="window__bar"><i></i><i></i><i></i><span>Sign up</span><em>recreated interface</em></div>
+          <div class="window__body">
+            <p class="w-title">Create your account</p>
+            <div class="field"><b>Full name</b><span><q>Demo Person</q></span><i class="box"><s>name</s></i></div>
+            <div class="field"><b>Email</b><span><q>demo@example.com</q></span><i class="box"><s>email</s></i><i class="bar"></i></div>
+            <div class="field"><b>Password</b><span><q>••••••••••••</q></span><i class="box"><s>password</s></i><i class="bar"></i></div>
+            <div class="w-button">Sign up</div>
+            <div class="strip-code"><code>{ "action": "type", "targetId": "agent-1", "value": "hunter2" }</code></div>
+            <div class="stamp">SENSITIVE_TARGET_BLOCKED</div>
+          </div>
+        </div>
+        <div class="core__text">
         <header>
           <p class="mono">Browser security, SIH 2026</p>
           <h3 class="core__name">Dhristi</h3>
@@ -220,8 +235,20 @@
         </ol>
         <p class="mono core__stack">Chrome MV3 · WebGPU · Transformers.js · FastAPI · Python</p>
         <p class="core__links"><a class="pill" href="https://github.com/varundevarajrvu/sih" target="_blank" rel="noopener"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">View on GitHub<span class="sr-only">: Dhristi</span></span></a></p>
+        </div>
       </article>
       <article class="core" id="nyxa">
+        <div class="window window--nyxa" role="img" aria-label="Recreated interface. Nyxa hears the words delete report.pdf, places the action on its highest permission tier and asks for a click. The cursor clicks Cancel, and the refusal is logged.">
+          <div class="window__bar"><i></i><i></i><i></i><span>Nyxa console</span><em>recreated interface</em></div>
+          <div class="window__body">
+            <div class="heard"><svg class="wave" viewBox="0 0 272 40" preserveAspectRatio="none"><rect x="2" y="17" width="4" height="6" rx="2"/><rect x="10" y="5" width="4" height="29" rx="2"/><rect x="18" y="15" width="4" height="10" rx="2"/><rect x="26" y="14" width="4" height="11" rx="2"/><rect x="34" y="16" width="4" height="8" rx="2"/><rect x="42" y="10" width="4" height="19" rx="2"/><rect x="50" y="9" width="4" height="22" rx="2"/><rect x="58" y="9" width="4" height="22" rx="2"/><rect x="66" y="7" width="4" height="26" rx="2"/><rect x="74" y="14" width="4" height="12" rx="2"/><rect x="82" y="14" width="4" height="11" rx="2"/><rect x="90" y="17" width="4" height="6" rx="2"/><rect x="98" y="9" width="4" height="22" rx="2"/><rect x="106" y="16" width="4" height="8" rx="2"/><rect x="114" y="4" width="4" height="31" rx="2"/><rect x="122" y="13" width="4" height="14" rx="2"/><rect x="130" y="10" width="4" height="19" rx="2"/><rect x="138" y="15" width="4" height="9" rx="2"/><rect x="146" y="15" width="4" height="10" rx="2"/><rect x="154" y="11" width="4" height="18" rx="2"/><rect x="162" y="11" width="4" height="18" rx="2"/><rect x="170" y="5" width="4" height="29" rx="2"/><rect x="178" y="14" width="4" height="12" rx="2"/><rect x="186" y="9" width="4" height="21" rx="2"/><rect x="194" y="17" width="4" height="6" rx="2"/><rect x="202" y="14" width="4" height="12" rx="2"/><rect x="210" y="15" width="4" height="9" rx="2"/><rect x="218" y="6" width="4" height="28" rx="2"/><rect x="226" y="11" width="4" height="17" rx="2"/><rect x="234" y="8" width="4" height="24" rx="2"/><rect x="242" y="12" width="4" height="16" rx="2"/><rect x="250" y="15" width="4" height="9" rx="2"/><rect x="258" y="14" width="4" height="11" rx="2"/><rect x="266" y="13" width="4" height="13" rx="2"/></svg><p>&ldquo;<q>delete report.pdf</q>&rdquo;</p></div>
+            <div class="ladder"><p>DENY-BY-DEFAULT</p><p>NEEDS-CONFIRM</p><p>SAFE-AUTO</p><i></i></div>
+            <p class="log">refused, logged</p>
+            <div class="ask"><b>Delete report.pdf?</b><p>This needs a real click.</p><div><span>Cancel</span><span>Delete</span></div></div>
+            <svg class="cursor" viewBox="0 0 20 24"><path d="M2 2l15 12-7 1-4 7z"/></svg>
+          </div>
+        </div>
+        <div class="core__text">
         <header>
           <p class="mono">Desktop AI, Windows</p>
           <h3 class="core__name">Nyxa</h3>
@@ -234,8 +261,17 @@
         </ol>
         <p class="mono core__stack">Rust · Tauri v2 · sherpa-onnx · Ollama · MediaPipe</p>
         <p class="core__links"><a class="pill" href="https://github.com/varundevarajrvu/nyxa" target="_blank" rel="noopener"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">View on GitHub<span class="sr-only">: Nyxa</span></span></a><a href="https://varundevarajrvu.github.io/nyxa/" target="_blank" rel="noopener">Visit the site<span class="sr-only">: Nyxa</span> <span aria-hidden="true">↗</span></a></p>
+        </div>
       </article>
       <article class="core" id="skryver">
+        <div class="window window--skryver" role="img" aria-label="Recreated interface. Holding F9 and speaking types: send it to John, sorry, I mean Jane. The text then cleans itself to: send it to Jane. Network requests: 0.">
+          <div class="window__bar"><i></i><i></i><i></i><span>Untitled note</span><em>recreated interface</em></div>
+          <div class="window__body">
+            <div class="note"><p class="note__raw">send it to <s>John, sorry, I mean</s> Jane</p><p class="note__clean">send it to Jane</p></div>
+            <div class="dock"><kbd>F9</kbd><svg class="wave" viewBox="0 0 240 40" preserveAspectRatio="none"><rect x="2" y="17" width="4" height="6" rx="2"/><rect x="10" y="5" width="4" height="29" rx="2"/><rect x="18" y="15" width="4" height="10" rx="2"/><rect x="26" y="14" width="4" height="11" rx="2"/><rect x="34" y="16" width="4" height="8" rx="2"/><rect x="42" y="10" width="4" height="19" rx="2"/><rect x="50" y="9" width="4" height="22" rx="2"/><rect x="58" y="9" width="4" height="22" rx="2"/><rect x="66" y="7" width="4" height="26" rx="2"/><rect x="74" y="14" width="4" height="12" rx="2"/><rect x="82" y="14" width="4" height="11" rx="2"/><rect x="90" y="17" width="4" height="6" rx="2"/><rect x="98" y="9" width="4" height="22" rx="2"/><rect x="106" y="16" width="4" height="8" rx="2"/><rect x="114" y="4" width="4" height="31" rx="2"/><rect x="122" y="13" width="4" height="14" rx="2"/><rect x="130" y="10" width="4" height="19" rx="2"/><rect x="138" y="15" width="4" height="9" rx="2"/><rect x="146" y="15" width="4" height="10" rx="2"/><rect x="154" y="11" width="4" height="18" rx="2"/><rect x="162" y="11" width="4" height="18" rx="2"/><rect x="170" y="5" width="4" height="29" rx="2"/><rect x="178" y="14" width="4" height="12" rx="2"/><rect x="186" y="9" width="4" height="21" rx="2"/><rect x="194" y="17" width="4" height="6" rx="2"/><rect x="202" y="14" width="4" height="12" rx="2"/><rect x="210" y="15" width="4" height="9" rx="2"/><rect x="218" y="6" width="4" height="28" rx="2"/><rect x="226" y="11" width="4" height="17" rx="2"/><rect x="234" y="8" width="4" height="24" rx="2"/></svg><p>network requests: 0</p></div>
+          </div>
+        </div>
+        <div class="core__text">
         <header>
           <p class="mono">Desktop AI, Windows</p>
           <h3 class="core__name">Skryver</h3>
@@ -248,7 +284,12 @@
         </ol>
         <p class="mono core__stack">Rust · Tauri · sherpa-onnx · llama.cpp</p>
         <p class="core__links"><a class="pill" href="https://github.com/varundevarajrvu/skryver" target="_blank" rel="noopener"><span class="pill__rail" aria-hidden="true"><span class="pill__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span><span class="pill__text">View on GitHub<span class="sr-only">: Skryver</span></span></a></p>
+        </div>
       </article>
+      <nav class="projects__names mono" aria-label="Core projects" hidden>
+        <button type="button">Dhristi</button><button type="button">Nyxa</button><button type="button">Skryver</button>
+      </nav>
+      </div>
     </section>
 
     <!-- ============ 6. Stack ============ -->

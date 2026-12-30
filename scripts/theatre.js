@@ -95,7 +95,7 @@ export function init(root, { reduced, small, short }) {
       at = p * last;
       setCurrent(Math.round(at));
       draw();
-    }, { snap: { snapTo: 1 / last, duration: 0.35, delay: 0.08, ease: 'power2.inOut' } });
+    }, { snap: { snapTo: 1 / last, directional: false, duration: 0.35, delay: 0.08, ease: 'power2.inOut' } });
     // The first screen comes up out of the floor as the scene arrives.
     const arrive = follow(root, (p) => { rise = (1 - p) ** 2; draw(); });
     undo.push(row3d.kill, () => arrive.kill());
