@@ -1,6 +1,7 @@
 import * as scroll from './scroll.js';
 import * as hero from './hero.js';
 import * as chip from './chip.js';
+import * as theatre from './theatre.js';
 
 const gsap = window.gsap;
 
@@ -21,6 +22,7 @@ const scenes = [
   [scroll, 'html'],
   [hero, '.hero'],
   [chip, '#chip'],
+  [theatre, '#work'],
 ];
 
 if (gsap) gsap.registerPlugin(window.ScrollTrigger);
@@ -29,6 +31,7 @@ gsap?.matchMedia().add(
     reduced: '(prefers-reduced-motion: reduce)',
     fine: '(hover: hover) and (pointer: fine)',
     small: '(max-width: 819px)',
+    short: '(max-height: 599px)', // too low to pin a full scene: phones held sideways
     any: 'all',
   },
   ({ conditions }) => {

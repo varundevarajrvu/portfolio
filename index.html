@@ -137,54 +137,70 @@
 
     <!-- ============ 4. Selected work ============ -->
     <section class="section work on-dark" id="work">
+      <div class="work__track">
+      <div class="work__stage">
       <h2 class="label">Selected work</h2>
+      <button class="work__status mono" type="button" aria-label="Pause the product videos" hidden><i aria-hidden="true"></i><span>now running</span></button>
+      <p class="work__count mono" aria-hidden="true" hidden></p>
       <ol class="shows">
-        <li class="show">
-          <figure class="show__screen">
-            <img src="assets/work/tokenfloor.webp" width="1440" height="900" alt="Tokenfloor home page: a blue sky, a toy train and the monthly cost of an example workload" loading="lazy" decoding="async">
+        <li class="show" data-tint="#2F6BD8">
+          <figure class="show__screen" data-loop="tokenfloor">
+            <img src="assets/work/tokenfloor.webp" width="1200" height="750" alt="Tokenfloor home page: a blue sky, a toy train and the monthly cost of an example workload" loading="lazy" decoding="async">
           </figure>
-          <p class="mono">LLM cost tool</p>
+          <div class="show__text">
+          <p class="mono show__type">LLM cost tool</p>
           <h3 class="show__name">Tokenfloor</h3>
-          <p>Enter an LLM workload and get a ranked savings plan, with the formula and the risk behind every change.</p>
-          <p><a href="https://llm-cost-optimizer-tau.vercel.app" target="_blank" rel="noopener">Open the live site<span class="sr-only">: Tokenfloor</span> <span aria-hidden="true">↗</span></a></p>
+          <p class="show__line">Enter an LLM workload and get a ranked savings plan, with the formula and the risk behind every change.</p>
+          <a class="pill-line" href="https://llm-cost-optimizer-tau.vercel.app" target="_blank" rel="noopener">Open the live site<span class="sr-only">: Tokenfloor</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
-        <li class="show">
+        <li class="show" data-tint="#E2571E">
           <figure class="show__screen">
             <img src="assets/work/moodsync.webp" width="1600" height="900" alt="MoodSync dashboard in demo mode, showing a calm reading with matching light and music" loading="lazy" decoding="async">
           </figure>
-          <p class="mono">IoT and ML</p>
+          <div class="show__text">
+          <p class="mono show__type">IoT and ML</p>
           <h3 class="show__name">MoodSync</h3>
-          <p>A camera reads your expression, and the room answers with light and music. It steers you to calm instead of copying your mood.</p>
-          <p><a href="https://github.com/varundevarajrvu/moodsync" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: MoodSync</span> <span aria-hidden="true">↗</span></a></p>
+          <p class="show__line">A camera reads your expression, and the room answers with light and music. It steers you to calm instead of copying your mood.</p>
+          <a class="pill-line" href="https://github.com/varundevarajrvu/moodsync" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: MoodSync</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
-        <li class="show">
+        <li class="show" data-tint="#C9A24A">
           <figure class="show__screen">
             <img src="assets/work/tinygpt.webp" width="1600" height="1000" alt="tiny-gpt in a terminal: a training log, then text generated in the style of Sherlock Holmes" loading="lazy" decoding="async">
           </figure>
-          <p class="mono">ML from scratch</p>
+          <div class="show__text">
+          <p class="mono show__type">ML from scratch</p>
           <h3 class="show__name">tiny-gpt</h3>
-          <p>A GPT with its own tokenizer and training loop, trained on Sherlock Holmes in about an hour on a laptop CPU.</p>
-          <p><a href="https://github.com/varundevarajrvu/tiny-gpt" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: tiny-gpt</span> <span aria-hidden="true">↗</span></a></p>
+          <p class="show__line">A GPT with its own tokenizer and training loop, trained on Sherlock Holmes in about an hour on a laptop CPU.</p>
+          <a class="pill-line" href="https://github.com/varundevarajrvu/tiny-gpt" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: tiny-gpt</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
-        <li class="show">
-          <figure class="show__screen">
-            <img src="assets/work/chillfocus.webp" width="1600" height="1000" alt="Chill / Focus start screen with a choice between Chill and Focus" loading="lazy" decoding="async">
+        <li class="show" data-tint="#8FB4E8">
+          <figure class="show__screen" data-loop="chillfocus">
+            <img src="assets/work/chillfocus.webp" width="1440" height="900" alt="Chill / Focus in Focus mode, with a 25 minute timer ready to start" loading="lazy" decoding="async">
           </figure>
-          <p class="mono">Web app</p>
+          <div class="show__text">
+          <p class="mono show__type">Web app</p>
           <h3 class="show__name">Chill / Focus</h3>
-          <p>A study companion with a drift-free timer and brown noise made live in the browser. No accounts, no tracking.</p>
-          <p><a href="https://chill-focus.vercel.app" target="_blank" rel="noopener">Open the live site<span class="sr-only">: Chill / Focus</span> <span aria-hidden="true">↗</span></a></p>
+          <p class="show__line">A study companion with a drift-free timer and brown noise made live in the browser. No accounts, no tracking.</p>
+          <a class="pill-line" href="https://chill-focus.vercel.app" target="_blank" rel="noopener">Open the live site<span class="sr-only">: Chill / Focus</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
-        <li class="show">
+        <li class="show" data-tint="#7C93B5">
           <figure class="show__screen">
-            <img src="assets/work/coderszone.webp" width="1600" height="1000" alt="Coder's Zone problem page with a code editor" loading="lazy" decoding="async"><figcaption class="mono">Interface preview</figcaption>
+            <img src="assets/work/coderszone.webp" width="1440" height="900" alt="Coder's Zone FizzBuzz page: the problem and its tests beside a Python editor" loading="lazy" decoding="async">
           </figure>
-          <p class="mono">Learning platform</p>
+          <div class="show__text">
+          <p class="mono show__type">Learning platform</p>
           <h3 class="show__name">Coder's Zone</h3>
-          <p>Try the problem first, get judged by a real compiler in four languages, and only then see the solution.</p>
-          <p><a href="https://github.com/varundevarajrvu/coders-zone" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: Coder's Zone</span> <span aria-hidden="true">↗</span></a></p>
+          <p class="show__line">Try the problem first, get judged by a real compiler in four languages, and only then see the solution.</p>
+          <a class="pill-line" href="https://github.com/varundevarajrvu/coders-zone" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: Coder's Zone</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
       </ol>
+      </div>
+      </div>
       <p class="mono work__more">More on GitHub: <a href="https://github.com/varundevarajrvu/bluetooth-device-finder" target="_blank" rel="noopener">Locate <span aria-hidden="true">↗</span></a>, an Android app that warns you when you leave a Bluetooth device behind, and <a href="https://github.com/varundevarajrvu/hark" target="_blank" rel="noopener">Vector <span aria-hidden="true">↗</span></a>, a self-hosted personal agent.</p>
     </section>
 

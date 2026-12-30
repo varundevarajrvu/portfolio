@@ -4,6 +4,10 @@
 // Pinned scenes register here, because an element's own position means little inside one.
 export const anchors = new Map();
 
+let lenis;
+/** Scrolls to a page position: smoothly if smooth scrolling is running, at once if not. */
+export const goTo = (y, options) => (lenis ? lenis.scrollTo(y, { duration: 1, force: true, ...options }) : scrollTo(0, y));
+
 const positionOf = (id) => {
   if (id === 'top') return 0;
   if (anchors.has(id)) return anchors.get(id)();
@@ -15,7 +19,7 @@ export function init(root, { reduced }) {
   if (reduced) return () => {};
 
   const { gsap, ScrollTrigger, Lenis } = window;
-  const lenis = new Lenis({ autoRaf: false });
+  lenis = new Lenis({ autoRaf: false });
   const tick = (time) => lenis.raf(time * 1000);
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(tick);
@@ -50,5 +54,6 @@ export function init(root, { reduced }) {
     removeEventListener('load', jump);
     gsap.ticker.remove(tick);
     lenis.destroy();
+    lenis = null;
   };
 }
