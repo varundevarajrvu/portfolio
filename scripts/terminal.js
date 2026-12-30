@@ -58,6 +58,7 @@ const commands = {
   contact() {
     print(make('b', 'email'), link(email, `mailto:${email}`));
     print(make('b', 'github'), link('github.com/varundevarajrvu', github));
+    print(make('b', 'linkedin'), link('linkedin.com/in/varundevarajrvu', 'https://www.linkedin.com/in/varundevarajrvu'));
   },
   github() {
     print(dim('opening github.com/varundevarajrvu'));
