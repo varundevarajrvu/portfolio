@@ -270,6 +270,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .work__status:hover { color: var(--text); }
 .work__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); animation: blink 2.4s ease-in-out infinite; }
 .work__status.is-paused i { animation: none; background: none; box-shadow: inset 0 0 0 1px var(--soft); }
+.work__status.is-idle { visibility: hidden; }
 @keyframes blink { 50% { opacity: .15; } }
 
 .work.is-live { padding: 0 0 var(--section-y); }

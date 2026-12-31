@@ -65,6 +65,7 @@ export function init(root, { reduced, small, short }) {
     current = i;
     shows.forEach((show, k) => show.classList.toggle('is-current', k === i));
     count.textContent = `0${i + 1} / 0${shows.length}`;
+    status.classList.toggle('is-idle', !parts[i].video); // nothing is running on a still picture
     playVideos();
   };
   undo.push(onScreen(track, (on) => { visible = on; playVideos(); }));
@@ -141,7 +142,7 @@ export function init(root, { reduced, small, short }) {
     shows.forEach((show) => show.classList.remove('is-current'));
     parts.forEach(({ screen }) => screen.removeAttribute('style'));
     status.hidden = true;
-    status.classList.remove('is-paused');
+    status.classList.remove('is-paused', 'is-idle');
     status.lastElementChild.textContent = 'now running';
     count.hidden = true;
   };
