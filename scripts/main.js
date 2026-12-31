@@ -1,3 +1,4 @@
+import * as nav from './nav.js';
 import * as scroll from './scroll.js';
 import * as hero from './hero.js';
 import * as chip from './chip.js';
@@ -11,7 +12,8 @@ const gsap = window.gsap;
 
 /* ---------- Phone menu ---------- */
 const menu = document.getElementById('menu');
-document.querySelector('[data-menu-open]').addEventListener('click', () => menu.showModal());
+nav.init(); // before the line below, so its Menu button works too
+document.querySelectorAll('[data-menu-open]').forEach((button) => button.addEventListener('click', () => menu.showModal()));
 menu.addEventListener('click', (e) => {
   if (e.target.closest('[data-menu-close], a')) menu.close();
 });
