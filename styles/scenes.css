@@ -124,6 +124,9 @@
   /* The portrait ends above the fold here, so it melts into the board behind it. */
   .hero__portrait { mask-image: linear-gradient(black 40%, transparent 96%); }
   .hero::after { content: none; }
+  /* Without JavaScript the nav shows every link, on three rows. */
+  html:not(.js) .hero { --strip-top: 11.25rem; }
+  html:not(.js) .hero__portrait { top: 11.75rem; }
   .hero__copy { margin-top: auto; padding: 16rem var(--gutter) 0; }
   .hero__headline { margin: 1rem 0 1.5rem; }
   .hero__statement { align-self: start; max-width: 24rem; padding: 1.25rem var(--gutter) 1.75rem; text-align: left; }
