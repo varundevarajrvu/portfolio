@@ -26,7 +26,7 @@ All content is in `index.html`, in reading order. Every section is styled to wor
 
 The old terminal is still here: press the backtick key. `scripts/terminal.js` loads on the first press.
 
-`scripts/main.js` starts and stops the scenes with `gsap.matchMedia()`, and runs the phone menu, the copy button and the clock. `scripts/scroll.js` owns smooth scrolling and in-page links. `scripts/util.js` holds the shared helpers.
+`scripts/main.js` starts and stops the scenes with `gsap.matchMedia()`, and runs the phone menu, the copy button and the clock. `scripts/nav.js` brings the nav back when you scroll up. `scripts/scroll.js` owns smooth scrolling and in-page links. `scripts/util.js` holds the shared helpers.
 
 Colours, type and spacing are in `styles/tokens.css`. The recreated app windows are in `styles/windows.css`.
 
