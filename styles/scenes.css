@@ -314,7 +314,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 @media (min-width: 820px) { .core { grid-template-columns: minmax(0, 1fr) 46vw; } }
 @media (max-width: 819px) { .core .window { order: 0; } }
 
-.projects.is-live { height: 600svh; padding: 0; }
+.projects.is-live { height: 770svh; padding: 0; }
 .is-live .projects__stage {
   position: sticky; top: 0; height: 100svh; overflow: clip;
   background: radial-gradient(46vw 60svh at 74% 52%, var(--glow), transparent), var(--ink);
@@ -325,6 +325,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .is-live .core.is-current .core__text { opacity: 1; }
 .is-live .core.is-current { pointer-events: auto; z-index: 1; }
 .is-live .core__name { font-size: min(9vw, 15svh, 8rem); }
+#counter-voice .core__name { font-size: clamp(3.25rem, min(6.2vw, 13svh), 6rem); }
 .is-live .core__steps { margin-block: min(2rem, 3svh) 1rem; }
 .is-live .core__steps li { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s; }
 .is-live .core__steps li.is-current { opacity: 1; transform: none; }

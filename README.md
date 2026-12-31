@@ -19,7 +19,7 @@ All content is in `index.html`, in reading order. Every section is styled to wor
 | Hero | `scripts/hero.js` | Pointer and scroll depth, the project strip |
 | Chip and About | `scripts/chip.js` | The lid opens and the layout draws itself |
 | Selected work | `scripts/theatre.js` | Pinned 3D row, one screen running at a time |
-| Core projects | `scripts/projects.js` | Three windows, each drawn from one number |
+| Core projects | `scripts/projects.js` | Four windows, each drawn from one number |
 | Stack | `scripts/stack.js` | Discs with Matter.js, loaded only when close |
 | Journey | `scripts/journey.js` | The dial |
 | Measured | `scripts/measured.js` | Rolling numbers and the register |

@@ -1,4 +1,4 @@
-/* The three recreated app windows. Drawn in their finished state; projects.js
+/* The four recreated app windows. Drawn in their finished state; projects.js
    rewinds and plays them. Raw colours are allowed in this file. */
 
 .window {
@@ -66,6 +66,34 @@
 .dock kbd.is-down { background: var(--yellow); }
 .dock .wave { width: 36cqw; height: 7cqw; }
 .dock p { margin-left: auto; font: 400 clamp(10px, 2cqw, 15px)/1.4 var(--mono); white-space: nowrap; }
+
+/* Counter Voice */
+.window--counter .heard { position: absolute; inset: 3.5cqw 4cqw auto; min-height: 11cqw; padding: 1.5cqw 3cqw; }
+.window--counter .heard .wave { width: 18cqw; }
+.window--counter .heard p { font-size: clamp(11px, 2.5cqw, 19px); white-space: normal; }
+.offer, .post { position: absolute; top: 17.5cqw; height: 32.5cqw; padding: 2.4cqw 2.8cqw; border: 1px solid var(--w-line); border-radius: 1.6cqw; background: #FFF; }
+.offer { left: 4cqw; width: 42cqw; }
+.post { right: 4cqw; width: 47cqw; }
+.offer b, .post b { display: block; margin-bottom: 1.4cqw; font: 400 clamp(10px, 2cqw, 15px)/1.4 var(--mono); color: var(--w-soft); }
+.offer p { display: flex; justify-content: space-between; padding: .7cqw 1.2cqw; border-top: 1px solid var(--w-line); font-size: clamp(11px, 2.3cqw, 17px); }
+.offer p span:first-child { color: var(--w-soft); }
+.offer p.is-hit { background: var(--yellow); }
+.offer p.is-hit span { color: inherit; }
+.offer em { position: absolute; right: 2.4cqw; top: 1.8cqw; padding: .4cqw 1.4cqw; background: var(--w-ink); color: #FFC629; font: 400 clamp(10px, 1.9cqw, 14px)/1.5 var(--mono); }
+.post p { font: 400 clamp(13px, 3.1cqw, 24px)/1.3 var(--serif); }
+.post s.is-hit { background: var(--yellow); box-shadow: 0 0 0 .5cqw var(--yellow); }
+.post strong { position: absolute; right: 3cqw; bottom: 2.6cqw; padding: 1cqw 2cqw; border: 2px solid #B3261E; background: var(--w-face); color: #B3261E; font: 400 clamp(12px, 3cqw, 22px)/1 var(--mono); transform: rotate(-5deg); }
+.audit { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; height: 12cqw; padding: 0 4cqw; background: var(--w-ink); color: #DDE3E8; }
+.audit p { font: 400 clamp(10px, 2cqw, 15px)/1.4 var(--mono); white-space: nowrap; }
+.audit div { display: flex; gap: 1cqw; }
+@container (max-width: 440px) {
+  .audit p:first-child { display: none; }
+  .window--counter .window__body { height: 76cqw; }
+  .offer, .post { top: 18.5cqw; height: 42cqw; }
+  .offer em { right: 0; top: 0; }
+}
+.audit i { width: 2.6cqw; height: 2.6cqw; border: 1px solid #DDE3E8; border-radius: 50%; }
+.audit i.is-bad { border-color: #FFC629; background: #FFC629; }
 
 @media (min-width: 820px) {
   .is-live .window { transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }

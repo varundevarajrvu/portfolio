@@ -1,4 +1,4 @@
-/* Scene 5. Three projects, three steps each. Every window is drawn from one
+/* Scene 5. Four projects, three steps each. Every window is drawn from one
    number, t: 0 to 1 is the problem, 1 to 2 what I built, 2 to 3 the proof. */
 
 import { anchors, goTo } from './scroll.js';
@@ -89,6 +89,43 @@ const windows = {
       const swap = seg(t, 2.4, 2.52);
       raw.style.opacity = 1 - swap;
       clean.style.opacity = swap;
+    };
+  },
+
+  'counter-voice'(el) {
+    const bars = [...el.querySelectorAll('.wave rect')];
+    const heard = el.querySelector('.heard q');
+    const words = heard.textContent;
+    const facts = [...el.querySelectorAll('.offer p')];
+    const lock = el.querySelector('.offer em');
+    const post = el.querySelector('.post q');
+    const copy = post.textContent;
+    const price = el.querySelector('.post s');
+    const stamp = el.querySelector('.post strong');
+    const audit = el.querySelector('.audit');
+    const pips = [...audit.querySelectorAll('i')];
+    const score = audit.lastElementChild;
+    return (t) => {
+      wave(bars, t, 1 - seg(t, 0.45, 0.6));
+      typed(heard, words, seg(t, 0.08, 0.45));
+      typed(post, copy, seg(t, 0.5, 0.86));
+      price.style.opacity = seg(t, 0.86, 0.9);
+      facts.forEach((row, i) => {
+        const p = easeOut(seg(t, 1.05 + i * 0.13, 1.2 + i * 0.13));
+        row.style.opacity = p;
+        row.style.transform = `translateX(${(1 - p) * -8}%)`;
+      });
+      const shut = easeOut(seg(t, 1.66, 1.78));
+      lock.style.opacity = shut;
+      lock.style.transform = `scale(${mix(1.5, 1, shut)})`;
+      facts[0].classList.toggle('is-hit', t > 2.08);
+      price.classList.toggle('is-hit', t > 2.08);
+      const hit = easeOut(seg(t, 2.2, 2.32));
+      stamp.style.opacity = hit;
+      stamp.style.transform = `rotate(-5deg) scale(${mix(1.6, 1, hit)})`;
+      audit.style.opacity = seg(t, 2.4, 2.46);
+      pips.forEach((pip, i) => { pip.style.transform = `scale(${easeOut(seg(t, 2.46 + i * 0.03, 2.54 + i * 0.03))})`; });
+      score.style.opacity = seg(t, 2.8, 2.86);
     };
   },
 };
