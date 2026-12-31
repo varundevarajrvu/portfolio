@@ -274,6 +274,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 
 .work.is-live { padding: 0 0 var(--section-y); }
 .work.is-live::before { content: none; }
+.work.is-live .work__more { margin-inline: var(--gutter); }
 .is-live .work__track { height: 450svh; }
 .is-live .work__stage {
   --w: min(50vw, 83svh); --top: 13svh; --floor: calc(var(--top) + var(--w) * .625);
