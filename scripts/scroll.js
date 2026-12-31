@@ -42,16 +42,19 @@ export function init(root, { reduced }) {
 
   const jump = () => {
     const y = positionOf(location.hash.slice(1) || 'top');
-    if (y != null) lenis.scrollTo(y, { immediate: true, force: true });
+    if (y == null) return;
+    lenis.resize(); // it caps the target at the page height it last measured, before the pinned scenes grew
+    lenis.scrollTo(y, { immediate: true, force: true });
   };
   addEventListener('popstate', jump);
-  // A link straight to a part of a pinned scene needs the scenes built first.
-  if (anchors.size === 0 && location.hash) addEventListener('load', jump, { once: true });
+  // A link straight to a part of a pinned scene needs the scenes built and measured first.
+  const arrive = () => { ScrollTrigger.refresh(); jump(); };
+  if (anchors.size === 0 && location.hash) addEventListener('load', arrive, { once: true });
 
   return () => {
     document.removeEventListener('click', onClick);
     removeEventListener('popstate', jump);
-    removeEventListener('load', jump);
+    removeEventListener('load', arrive);
     gsap.ticker.remove(tick);
     lenis.destroy();
     lenis = null;
